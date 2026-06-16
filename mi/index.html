@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Indians - 2026 Team</title>
+    <style>
+        /* --- CSS STYLES --- */
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, rgba(245, 184, 0, 0.18), transparent 28%),
+                        linear-gradient(180deg, #001f44 0%, #00396b 35%, #001f3f 100%);
+            color: #f5f5f5;
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 35%);
+            pointer-events: none;
+        }
+
+        header {
+            background: linear-gradient(135deg, #004B8C 0%, #002a56 100%);
+            color: #fff;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid #f5b800;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo { width: 120px; margin-bottom: 0.5rem; }
+
+        main { padding: 2rem 1.5rem 3rem; max-width: 1240px; margin: auto; }
+
+        section {
+            background: rgba(255, 255, 255, 0.08);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 18px;
+            border: 1px solid rgba(245, 184, 0, 0.2);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Basic Headings & Cards */
+        h2, h3 { color: #f5f5f5; border-bottom: 2px solid #f5b800; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        h3 { margin-top: 1.5rem; }
+
+        .record-grid, .player-grid, .management-grid {
+            display: grid; gap: 1.5rem;
+        }
+        .record-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 1rem; }
+        .player-grid, .management-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+        .record-card, .player-card, .management-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px; padding: 1.5rem; text-align: center;
+            transition: transform 0.2s ease, border-color 0.2s ease; cursor: pointer;
+        }
+        .record-card:hover, .player-card:hover, .management-card:hover {
+            transform: translateY(-4px); border-color: rgba(245, 184, 0, 0.9);
+        }
+
+        .news-section {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(245, 184, 0, 0.2);
+            border-radius: 18px;
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.16);
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+        }
+        .news-section h3 {
+            margin: 0 0 0.75rem;
+            color: #f5b800;
+            font-size: 1.1rem;
+        }
+        .news-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(245, 184, 0, 0.18);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            color: #e8ecff;
+            line-height: 1.6;
+        }
+        .news-item p {
+            margin: 0.75rem 0;
+        }
+        .news-item strong {
+            color: #ffffff;
+        }
+        .news-points {
+            list-style: disc inside;
+            padding-left: 1rem;
+            margin: 0.75rem 0 0;
+        }
+        .news-points li {
+            margin-bottom: 0.8rem;
+            color: #e8ecff;
+            line-height: 1.65;
+        }
+        
+        .record-card h3 { margin-bottom: 0.75rem; color: #f5b800; border: none; padding: 0; }
+        .record-number { font-size: 3.5rem; font-weight: 800; margin: 0; color: #ffffff; }
+        .record-details { margin-top: 0.9rem; font-size: 0.95rem; color: #d8e6ff; }
+        .record-win { background: rgba(20, 108, 171, 0.2); }
+        .record-loss { background: rgba(194, 45, 45, 0.18); }
+
+        .player-card img, .management-card img {
+            width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+            border: 4px solid rgba(245, 184, 0, 0.95); background: #001f3f;
+        }
+        .player-card h4, .management-card h4 { margin: 0.75rem 0 0.35rem; color: #ffffff; }
+        .player-card p, .management-card p { font-size: 0.95rem; color: #d6d6d6; margin: 0; }
+
+        /* Slogan */
+        #slogan-card .slogan-card {
+            background-image: linear-gradient(180deg, rgba(0, 31, 79, 0.82) 0%, rgba(0, 31, 79, 0.42) 100%), url('Stadium.jpeg');
+            background-size: cover; background-position: center;
+            padding: 3rem 1.5rem; border-radius: 22px; border: 1px solid rgba(245, 184, 0, 0.3);
+            text-align: center; color: #fff;
+        }
+        #slogan-card .slogan-label { color: #f5b800; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; }
+        #slogan-card h2 { font-size: 3rem; margin: 0.5rem 0; border: none; }
+
+        /* Trophies */
+        .trophies { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+        .trophy-item { background: rgba(245, 184, 0, 0.95); color: #00203f; font-weight: 700; padding: 1rem 1.5rem; border-radius: 99px; cursor: pointer; }
+        .trophy-cabinet-photo { width: 100%; max-width: 100%; border-radius: 20px; margin-top: 1.5rem; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.15); }
+        .trophy-cabinet-caption { margin-top: 0.9rem; color: #f5f5f5; font-size: 0.95rem; text-align: center; opacity: 0.9; }
+        
+        /* Modals */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100vw; height: 100vh; overflow: auto; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px); }
+        .modal-content { background: #fff; color: #222; margin: 4% auto; border-radius: 18px; width: 95%; max-width: 750px; max-height: 85vh; overflow-y: auto; position: relative; }
+        .close { color: #004B8C; position: absolute; top: 15px; right: 25px; font-size: 2rem; font-weight: bold; cursor: pointer; z-index: 10; }
+        
+        #stats-modal .modal-content, #trophy-modal .modal-content { background-color: #041e42; color: #fff; width: 90%; max-width: 450px; padding: 2rem; text-align: center; border: 1px solid #f5b800; }
+        .close-button, .close-trophy-modal { color: #fff; position: absolute; top: 10px; right: 20px; font-size: 28px; cursor: pointer; }
+        #modal-player-img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid #f5b800; }
+        #modal-player-stats p { background: rgba(255, 255, 255, 0.1); padding: 0.75rem; border-radius: 12px; display: flex; justify-content: space-between; margin: 0.5rem 0; gap: 0.75rem; }
+        #modal-player-stats p span:first-child { color: #f5b800; font-weight: bold; white-space: nowrap; }
+        #modal-player-stats p span:last-child { text-align: right; color: #fff; }
+        #modal-player-stats .stat-note {
+            display: block;
+            background: linear-gradient(135deg, rgba(245, 184, 0, 0.18), rgba(255, 255, 255, 0.08));
+            border: 1px solid rgba(245, 184, 0, 0.45);
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.22);
+        }
+        #modal-player-stats .stat-note span:first-child {
+            display: block;
+            font-size: 0.92rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.25rem;
+        }
+        #modal-player-stats .stat-note span:last-child {
+            display: block;
+            text-align: left;
+            color: #fff7d6;
+            line-height: 1.45;
+            font-size: 0.98rem;
+        }
+
+        /* Match Navigation */
+        .scoreboard-header { background: linear-gradient(90deg, #004B8C, #fbdb08); color: #fff; padding: 1.5rem; text-align: center; border-bottom: 3px solid #f5b800; }
+        
+        /* Score Display Wrapper with Badges */
+        .score-display-wrapper {
+            display: flex; justify-content: center; align-items: center;
+            gap: 1.5rem; margin: 0.8rem 0 0.3rem 0;
+        }
+        .score-display-team-box {
+            display: flex; align-items: center; gap: 8px;
+        }
+        .hd-team-logo { width: 26px; height: 26px; object-fit: contain; }
+        .hd-team-name { font-size: 1.4em; font-weight: bold; }
+        .hd-team-score { font-size: 1.3em; font-weight: 500; color: #ffe082; }
+        .hd-vs-divider { font-size: 1.1em; color: rgba(255,255,255,0.6); font-weight: bold; }
+
+        .match-detail-nav { display: flex; background: #fff; border-bottom: 1px solid #dadce0; }
+        .match-detail-tab { flex: 1; text-align: center; padding: 12px 0; font-weight: 600; color: #5f6368; cursor: pointer; border-bottom: 3px solid transparent; }
+        .match-detail-tab.active { color: #1a73e8; border-bottom: 3px solid #1a73e8; }
+        .ipl-tab { border: 2px solid #004B8C; background: none; color: #004B8C; padding: 8px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; margin: 0 10px; }
+        .ipl-tab.active { background: #004B8C; color: #fff; }
+        .ipl-back-btn { background: #004B8C; color: #fff; border: none; padding: 10px 24px; border-radius: 20px; cursor: pointer; font-weight: bold; display: block; margin: 2em auto; }
+
+        /* --- MATCH CARDS (WINS/LOSSES LIST) --- */
+        .ipl-match-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ipl-match-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border-color: #004B8C;
+        }
+
+        .mc-header {
+            font-size: 0.85rem;
+            color: #5f6368;
+            border-bottom: 1px solid #f1f3f4;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mc-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .mc-team {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .mc-team.right {
+            flex-direction: row-reverse;
+        }
+
+        .mc-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .mc-team-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mc-team-info.right {
+            align-items: flex-end;
+        }
+
+        .mc-team-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #202124;
+        }
+
+        .mc-team-score {
+            font-size: 0.95rem;
+            color: #5f6368;
+            font-weight: 500;
+        }
+
+        .mc-vs {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 700;
+            padding: 0 10px;
+        }
+
+        .mc-footer {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #004B8C;
+        }
+
+        .mc-footer.loss {
+            color: #d93025;
+        }
+
+        /* --- SCOREBOARD STRUCTURE STYLES --- */
+        .sc-container {
+            background-color: #fff;
+            color: #202124;
+            font-family: Roboto, "Segoe UI", Arial, sans-serif;
+            font-size: 14px;
+        }
+        .sc-tabs { display: flex; border-bottom: 1px solid #dadce0; }
+        .sc-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 0; color: #5f6368; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; }
+        .sc-tab.active { color: #202124; border-bottom: 2px solid #202124; }
+        .sc-tab-logo { width: 18px; height: 18px; object-fit: contain; }
+
+        .sc-table { width: 100%; border-collapse: collapse; }
+        .sc-row { display: grid; grid-template-columns: 1fr 35px 35px 35px 35px 55px; align-items: center; padding: 8px 16px; border-bottom: 1px solid #f1f3f4; }
+        .sc-head { color: #70757a; font-size: 12px; padding-top: 16px; padding-bottom: 12px; }
+        .sc-stat { text-align: right; color: #3c4043; }
+        .sc-stat-main { font-weight: bold; }
+
+        .sc-player-cell { display: flex; align-items: center; gap: 12px; }
+        .sc-player-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #eee; }
+        .sc-player-name { color: #1a0dab; font-size: 14px; }
+        .sc-player-role { color: #70757a; font-size: 13px; }
+        .sc-player-status { font-size: 12px; color: #70757a; margin-top: 2px; }
+        .sc-icon-out { display: inline-block; transform: scaleY(0.8); margin-right: 2px; color: #70757a; }
+
+        .sc-info-row { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #f1f3f4; color: #202124; }
+        .sc-info-label { font-weight: 500; }
+        .sc-footer-section { padding: 16px; border-bottom: 1px solid #f1f3f4; font-size: 13px; }
+        .sc-footer-title { color: #202124; font-weight: 500; margin-bottom: 6px; }
+        .sc-footer-text { color: #5f6368; line-height: 1.5; }
+        .sc-key-box { border: 1px solid #dadce0; border-radius: 8px; padding: 12px; margin: 16px; font-size: 12px; color: #3c4043; }
+        .sc-key-box div { margin-bottom: 4px; }
+        .sc-key-box b { color: #202124; font-weight: 500; margin-right: 4px; }
+        .sc-match-meta { padding: 16px; font-size: 13px; color: #3c4043; }
+
+        /* --- DETAILED SUMMARY STYLE --- */
+        .summary-view { padding: 0; background-color: #fff; }
+        .pom-section { 
+            display: flex; align-items: center; justify-content: space-between;
+            background-color: #004b8c; color: #fff; padding: 12px 20px;
+        }
+        .pom-info-block { display: flex; flex-direction: column; gap: 2px; }
+        .pom-title-lbl { font-size: 13px; color: #ffe082; opacity: 0.9; }
+        .pom-name-lbl { font-size: 15px; font-weight: bold; }
+        .pom-section img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
+        
+        .sm-innings-card { border-bottom: 1px solid #e0e0e0; padding: 14px 16px 8px; }
+        .sm-innings-header {
+            display: flex; align-items: center; gap: 8px; font-size: 14px; color: #202124;
+            padding-bottom: 12px; border-bottom: 1px solid #f1f3f4; margin-bottom: 12px;
+        }
+        .sm-team-logo { width: 20px; height: 20px; object-fit: contain; }
+        .sm-team-name-hdr { font-weight: 500; flex: 1; }
+        .sm-team-score-hdr { font-weight: bold; color: #5f6368; }
+
+        .sm-grid-performers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .sm-column-performers { display: flex; flex-direction: column; gap: 10px; }
+        
+        .sm-player-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .sm-player-left-cell { display: flex; align-items: center; gap: 10px; }
+        .sm-avatar-img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid #e0e0e0; }
+        .sm-pname { font-size: 14px; color: #202124; }
+        .sm-pstat { font-size: 14px; color: #5f6368; text-align: right; }
+
+        .sm-meta-footer { padding: 14px 16px; font-size: 13px; color: #202124; background-color: #fff; line-height: 1.6; }
+        .sm-meta-item { margin-bottom: 4px; }
+        .sm-meta-item b { font-weight: 500; color: #202124; margin-right: 4px; }
+        .sm-meta-item span { color: #5f6368; }
+
+        @media (max-width: 768px) {
+            .sc-row { grid-template-columns: 1fr 28px 28px 28px 28px 45px; padding: 8px; font-size: 12px; }
+            .sc-player-img { width: 26px; height: 26px; }
+            .sm-grid-performers { grid-template-columns: 1fr; gap: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="Mi_indain_logo-removebg-preview.png" alt="Mumbai Indians Logo" class="logo">
+        <h1>Mumbai Indians - 2026 Team</h1>
+    </header>
+
+    <main>
+        <section id="slogan-card">
+            <div class="slogan-card">
+                <div class="slogan-content">
+                    <span class="slogan-label">Mumbai Indians Slogan</span>
+                    <h2>Duniya Hila Denge Hum</h2>
+                    <p class="slogan-description">Blue and gold power on the stadium pitch — fearless, proud, and ready to dominate every match.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="players">
+            <h2>The 2026 Squad</h2>
+            <h3>Batters</h3><div id="batters-grid" class="player-grid"></div>
+            <h3>All-Rounders</h3><div id="all-rounders-grid" class="player-grid"></div>
+            <h3>Bowlers</h3><div id="bowlers-grid" class="player-grid"></div>
+        </section>
+
+        <section id="season-record">
+            <h2>IPL 2026 Performance</h2>
+            <div class="record-grid">
+                <div class="record-card record-win" id="showWins">
+                    <h3>Wins</h3><p class="record-number">4</p><p class="record-details">Click to see which teams MI beat.</p>
+                </div>
+                <div class="record-card record-loss" id="showLosses">
+                    <h3>Losses</h3><p class="record-number">10</p><p class="record-details">Click to see which teams MI lost to.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="news">
+            <h2>Latest News</h2>
+            <div class="news-section">
+                <div class="news-item">
+                    <h3>Replacement Player Update</h3>
+                    <ul class="news-points">
+                        <li><strong>Krish Bhagat</strong> has joined the Mumbai Indians squad as a replacement for <strong>Atharva Ankolekar</strong>, who was ruled out mid-way through IPL 2026 due to a severe knee injury.</li>
+                        <li><strong>Keshav Maharaj</strong> has been added as a replacement for <strong>Mitchell Santner</strong>, after Santner suffered a left shoulder injury in the match against Chennai Super Kings.</li>
+                        <li><strong>Ruchit Ahir</strong> has been brought into the squad as a replacement for <strong>Raj Angad Bawa</strong>, who was sidelined by a ligament tear in his right thumb during the match against Punjab Kings.</li>
+                        <li><strong>Mahipal Lomror</strong> was also added after <strong>Quinton de Kock</strong> suffered a tendon injury in his left wrist before the home game against Sunrisers Hyderabad.</li>
+                    </ul>
+                    <p>This update keeps fans informed of MI’s squad changes and highlights the team’s depth in IPL 2026.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="management">
+            <h2>Team Management & Support Staff</h2>
+            <div class="management-grid">
+                <div class="management-card">
+                    <img src="Players/Nita ambani.jpeg" alt="Nita Ambani">
+                    <h4>Nita Ambani</h4><p>Owner</p>
+                </div>
+                <div class="management-card">
+                    <img src="Players/Akash Ambani.jpeg" alt="Akash Ambani">
+                    <h4>Akash Ambani</h4><p>Owner</p>
+                </div>
+                <div class="management-card">
+                    <img src="Players/Mahela Jaywardene.webp" alt="Mahela Jayawardene">
+                    <h4>Mahela Jayawardene</h4><p>Head coach</p>
+                </div>
+                <div class="management-card">
+                    <img src="Players/Sachin Tendulkar.webp" alt="Sachin Tendulkar">
+                    <h4>Sachin Tendulkar</h4><p>Icon</p>
+                </div>
+                <div class="management-card">
+                    <img src="Players/Kiron Pollard.webp" alt="Kieron Pollard">
+                    <h4>Kieron Pollard</h4><p>Batting Coach</p>
+                </div>
+                <div class="management-card">
+                    <img src="Players/Lasith Malinga.webp" alt="Lasith Malinga">
+                    <h4>Lasith Malinga</h4><p>Bowling Coach</p>
+                </div>
+                <div class="management-card">
+                    <img src="https://www.mumbaiindians.com/static-assets/images/staff/small/2043.png?v=7.64&w=200" alt="Paras Mhambrey">
+                    <h4>Paras Mhambrey</h4><p>Bowling Coach</p>
+                </div>
+                 <div class="management-card">
+                    <img src="https://www.mumbaiindians.com/static-assets/images/staff/small/4852.png?v=7.64&w=200" alt="Carl Hopkinson">
+                    <h4>Carl Hopkinson</h4><p>Fielding Coach</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="trophy-cabinet">
+            <h2>Our Legacy: Trophy Cabinet</h2>
+            <img src="Fu25RQyaEAAgB0S.jpg" height="600" alt="Trophy cabinet photo" class="trophy-cabinet-photo">
+            <div class="trophies">
+                <div class="trophy-item" data-year="2013">🏆 2013</div>
+                <div class="trophy-item" data-year="2015">🏆 2015</div>
+                <div class="trophy-item" data-year="2017">🏆 2017</div>
+                <div class="trophy-item" data-year="2019">🏆 2019</div>
+                <div class="trophy-item" data-year="2020">🏆 2020</div>
+            </div>
+        </section>
+    </main>
+
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="stats-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <img id="modal-player-img" src="" alt="Player">
+            <h3 id="modal-player-name"></h3>
+            <div id="modal-player-stats"></div>
+        </div>
+    </div>
+
+    <div id="trophy-modal" class="modal">
+        <div class="modal-content trophy-modal-content">
+            <span class="close-trophy-modal">&times;</span>
+            <img id="trophy-modal-img" src="" alt="Trophy Photo" style="width:180px;height:auto;margin-bottom:1rem;display:block;margin-left:auto;margin-right:auto;">
+            <h3 id="trophy-modal-year" style="text-align:center; color:#fff;"></h3>
+            <div id="trophy-modal-info" style="margin-top:1rem; text-align:center; color:#ccc; padding: 0 1rem 2rem;"></div>
+        </div>
+    </div>
+
+    <script>
+        const fallbackAvatar = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Crect width=%2224%22 height=%2224%22 fill=%22%23e0e0e0%22/%3E%3Cpath d=%22M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z%22 fill=%22%23004B8C%22/%3E%3C/svg%3E";
+
+        const teamNames = {
+            'MI': 'Mumbai Indians',
+            'KKR': 'Kolkata Knight Riders',
+            'GT': 'Gujarat Titans',
+            'RCB': 'Royal Challengers Bengaluru',
+            'DC': 'Delhi Capitals',
+            'RR': 'Rajasthan Royals',
+            'PBKS': 'Punjab Kings',
+            'CSK': 'Chennai Super Kings',
+            'SRH': 'Sunrisers Hyderabad',
+            'LSG': 'Lucknow Super Giants',
+        };
+
+        const teamLogos = {
+            'MI': 'Mi_indain_logo-removebg-preview.png',
+            'KKR': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/bV4wF2dFs6IPc2BMtjgGZw_96x96.png', 
+            'GT': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/aTE8G7q-OcAobWvDd6sizQ_96x96.png',
+            'RCB': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/xUS54-BA0dFZPMtbCiHkzQ_96x96.png',
+            'DC': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/HzUX6_c8j7pwBCetmct2FQ_96x96.png',
+            'RR': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/GqIU6xhQAnCpy_Cbr2LZRA_96x96.png',
+            'PBKS': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XUAb4iA3XozYbH_cXQCryQ_48x48.png',
+            'CSK': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/5G8eFjkPKNalIgL2FOtovg_96x96.png',
+            'SRH': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/W0OCBYc05c5MFMrctF62kg_96x96.png',
+            'LSG': 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/OqrL0ztLy13FBpvuF6GCBQ_96x96.png'
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const battersGrid = document.getElementById('batters-grid');
+            const allRoundersGrid = document.getElementById('all-rounders-grid');
+            const bowlersGrid = document.getElementById('bowlers-grid');
+            
+            playerData.forEach(player => {
+                const playerCard = `<div class="player-card" data-id="${player.id}">
+                        <img src="${player.photo}" onerror="this.onerror=null; this.src='${fallbackAvatar}';">
+                        <h4>${player.name}</h4><p>${player.role}</p></div>`;
+                if (player.role === 'Batter') battersGrid.innerHTML += playerCard;
+                else if (player.role === 'All-Rounder') allRoundersGrid.innerHTML += playerCard;
+                else if (player.role === 'Bowler') bowlersGrid.innerHTML += playerCard;
+            });
+
+            const trophyData = {
+                '2013': { img: '2013 Trophy.webp', info: 'Mumbai Indians won their maiden IPL title in 2013, defeating Chennai Super Kings in the final. Captain: Rohit Sharma. Player of the Match: Kieron Pollard.' },
+                '2015': { img: '2015 Trophy.webp', info: 'Mumbai Indians clinched their second IPL trophy in 2015, again beating Chennai Super Kings in the final. Captain: Rohit Sharma. Player of the Match: Rohit Sharma.' },
+                '2017': { img: '2017 Trophy.avif', info: 'In a thrilling 2017 final, MI edged out Rising Pune Supergiant by 1 run. Captain: Rohit Sharma. Player of the Match: Krunal Pandya.' },
+                '2019': { img: '2019 Trophy.jpeg', info: 'Mumbai Indians won their fourth IPL title in 2019, defeating Chennai Super Kings by 1 run in a dramatic final. Captain: Rohit Sharma. Player of the Match: Jasprit Bumrah.' },
+                '2020': { img: '2020 Trophy.jpeg', info: 'MI secured their fifth IPL trophy in 2020, beating Delhi Capitals in the final. Captain: Rohit Sharma. Player of the Match: Trent Boult.' }
+            };
+
+            const trophyModal = document.getElementById('trophy-modal');
+            document.querySelectorAll('.trophy-item').forEach(item => {
+                item.onclick = () => {
+                    const year = item.getAttribute('data-year');
+                    const data = trophyData[year];
+                    if (data) {
+                        document.getElementById('trophy-modal-img').src = data.img;
+                        document.getElementById('trophy-modal-year').textContent = `IPL Trophy - ${year}`;
+                        document.getElementById('trophy-modal-info').textContent = data.info;
+                        trophyModal.style.display = 'block';
+                    }
+                };
+            });
+            document.querySelector('.close-trophy-modal').onclick = () => trophyModal.style.display = 'none';
+
+            const statsModal = document.getElementById('stats-modal');
+            document.querySelectorAll('.player-card img').forEach(img => {
+                img.addEventListener('click', (e) => {
+                    const card = e.target.closest('.player-card');
+                    const player = playerData.find(p => p.id == card.getAttribute('data-id'));
+                    if (player) {
+                        document.getElementById('modal-player-img').src = player.photo;
+                        document.getElementById('modal-player-name').textContent = player.name;
+                        const statsDiv = document.getElementById('modal-player-stats');
+                        statsDiv.innerHTML = '';
+                        for (const [stat, value] of Object.entries(player.stats)) {
+                            const isNote = stat === 'Note';
+                            statsDiv.innerHTML += `<p class="${isNote ? 'stat-note' : ''}"><span>${stat}</span> <span>${value}</span></p>`;
+                        }
+                        statsModal.style.display = 'block';
+                    }
+                });
+            });
+            document.querySelector('.close-button').onclick = () => statsModal.style.display = 'none';
+
+            window.onclick = (e) => {
+                const resModal = document.getElementById('resultModal');
+                if (e.target === resModal) resModal.style.display = 'none';
+                if (e.target === statsModal) statsModal.style.display = 'none';
+                if (e.target === trophyModal) trophyModal.style.display = 'none';
+            };
+
+            // --- MATCHES DATA ---
+            const matches = [
+                {
+                    resultType: 'win',
+                    header: { title: 'IPL 2026 - 29 Mar', teams: [{ name: 'KKR', score: '220/4 (20)' }, { name: 'MI', score: '224/4 (19.1)' }], result: 'MI won by 6 wickets (5 balls left)', t20: 'T20 2 of 74' },
+                    toss: { winner: 'MI', decision: 'bowl' }, venue: 'Wankhede Stadium, Mumbai',
+                    
+                    summaryData: {
+                        playerOfMatch: { name: 'Shardul Thakur', team: 'MI', stats: '3/39 (4)', img: 'Players/Shardul Thakur.webp' },
+                        inningsBlocks: [
+                            {
+                                team: 'KKR', score: '220/4 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/bV4wF2dFs6IPc2BMtjgGZw_96x96.png',
+                                batters: [
+                                    { name: 'Ajinkya Rahane', displayStats: '67 (40)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/44.png' },
+                                    { name: 'Angkrish Raghuvanshi', displayStats: '51 (29)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/787.png' },
+                                    { name: 'Finn Allen', displayStats: '37 (17)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/595.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Shardul Thakur', displayStats: '3/39 (4)', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '1/39 (3)', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Mayank Markande', displayStats: '0/16 (1)', img: 'Players/Mayanak Markande.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', score: '224/4 (19.1)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Ryan Rickelton', displayStats: '81 (43)', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Rohit Sharma', displayStats: '78 (38)', img: 'Players/Rohit Sharma.webp' },
+                                    { name: 'Tilak Varma', displayStats: '20 (14)', img: 'Players/Tilak Varma.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Sunil Narine', displayStats: '1/30 (3)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/156.png' },
+                                    { name: 'Kartik Tyagi', displayStats: '1/43 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/536.png' },
+                                    { name: 'Vaibhav Arora', displayStats: '1/52 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/583.png' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'KKR', extras: '10 (NB 1, W 7, LB 2)', total: '220 (4 wkts, 20 ov)',
+                                yetToBat: 'Anukul Roy • Sunil Narine • Varun Chakaravarthy • Vaibhav Arora • Blessing Muzarabani • Kartik Tyagi (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '69/1 (F. Allen, 5.2 ov) • 109/2 (C. Green, 8.5 ov) • 145/3 (A. Rahane, 13.3 ov) • 205/4 (A. Raghuvanshi, 18.3 ov)',
+                                batters: [
+                                    { name: 'Ajinkya Rahane', role: '(C)', runs: 67, balls: 40, fours: 3, sixes: 5, sr: '167.50', status: 'c Hardik Pandya b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/44.png' },
+                                    { name: 'Finn Allen', runs: 37, balls: 17, fours: 6, sixes: 2, sr: '217.65', status: 'c Tilak Varma b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/595.png', icon: 'out' },
+                                    { name: 'Cameron Green', runs: 18, balls: 10, fours: 1, sixes: 1, sr: '180.00', status: 'c Sherfane Rutherford b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/550.png' },
+                                    { name: 'Angkrish Raghuvanshi', role: '(Wk)', runs: 51, balls: 29, fours: 6, sixes: 2, sr: '175.86', status: 'c Tilak Varma b Hardik Pandya', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/787.png' },
+                                    { name: 'Rinku Singh', runs: 33, balls: 21, fours: 4, sixes: 0, sr: '157.14', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/152.png' },
+                                    { name: 'Ramandeep Singh', runs: 4, balls: 4, fours: 0, sixes: 0, sr: '100.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/991.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Trent Boult', overs: '4.0', m: '0', runs: '38', wickets: '0', econ: '9.50', img: 'Players/Trent Boult.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '3.0', m: '0', runs: '39', wickets: '1', econ: '13.00', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Allah Ghazanfar', overs: '4.0', m: '0', runs: '51', wickets: '0', econ: '12.75', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '35', wickets: '0', econ: '8.75', img: 'Players/Jasprit Bumrah.webp', icon: 'out' },
+                                    { name: 'Shardul Thakur', overs: '4.0', m: '0', runs: '39', wickets: '3', econ: '9.75', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Mayank Markande', overs: '1.0', m: '0', runs: '16', wickets: '0', econ: '16.00', img: 'Players/Mayanak Markande.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', extras: '6 (NB 1, W 3, LB 2)', total: '224 (4 wkts, 19.1 ov)',
+                                yetToBat: 'Sherfane Rutherford • Shardul Thakur • Mayank Markande • Allah Ghazanfar • Trent Boult • Jasprit Bumrah <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '148/1 (R. Sharma, 11.5 ov) • 179/2 (S. Yadav, 14.2 ov) • 184/3 (R. Rickelton, 15.2 ov) • 215/4 (T. Varma, 18.4 ov)',
+                                batters: [
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 81, balls: 43, fours: 4, sixes: 8, sr: '188.37', status: 'run out (Anukul Roy)', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Rohit Sharma', runs: 78, balls: 38, fours: 6, sixes: 6, sr: '205.26', status: 'c Anukul Roy b Vaibhav Arora', img: 'Players/Rohit Sharma.webp' },
+                                    { name: 'Suryakumar Yadav', role: '(IP)', runs: 16, balls: 8, fours: 3, sixes: 0, sr: '200.00', status: 'c Rinku Singh b Kartik Tyagi', img: 'Players/Suryakumar Yadav.webp', icon: 'in' },
+                                    { name: 'Tilak Varma', runs: 20, balls: 14, fours: 4, sixes: 0, sr: '142.86', status: 'c sub b Sunil Narine', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 18, balls: 11, fours: 3, sixes: 0, sr: '163.64', status: 'not out', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Naman Dhir', runs: 5, balls: 2, fours: 1, sixes: 0, sr: '250.00', status: 'not out', img: 'Players/Naman dhir.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Vaibhav Arora', overs: '4.0', m: '0', runs: '52', wickets: '1', econ: '13.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/583.png' },
+                                    { name: 'Blessing Muzarabani', overs: '3.0', m: '0', runs: '34', wickets: '0', econ: '11.33', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/827.png' },
+                                    { name: 'Varun Chakaravarthy', overs: '4.0', m: '0', runs: '48', wickets: '0', econ: '12.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/140.png' },
+                                    { name: 'Kartik Tyagi', role: '(IP)', overs: '4.0', m: '0', runs: '43', wickets: '1', econ: '10.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/536.png', icon: 'in' },
+                                    { name: 'Sunil Narine', overs: '3.0', m: '0', runs: '30', wickets: '1', econ: '10.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/156.png' },
+                                    { name: 'Anukul Roy', overs: '1.1', m: '0', runs: '15', wickets: '0', econ: '12.86', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/160.png' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                        resultType: 'win',
+                        header: { title: 'IPL 2026 - 20 Apr', teams: [{ name: 'MI', score: '199/5 (20)' }, { name: 'GT', score: '100 (15.5)' }], result: 'MI won by 99 runs', t20: 'T20 30 of 74' },
+                        toss: { winner: 'GT', decision: 'bowl' }, venue: 'Narendra Modi Stadium, Ahmedabad',
+                    
+                    summaryData: {
+                        playerOfMatch: { name: 'Tilak Varma', team: 'MI', stats: '101* (45)', img: 'Players/Tilak Varma.webp' },
+                        inningsBlocks: [
+                            {
+                                team: 'MI', score: '199/5 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Tilak Varma', displayStats: '101* (45)', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Naman Dhir', displayStats: '45 (32)', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Suryakumar Yadav', displayStats: '15 (10)', img: 'Players/Suryakumar Yadav.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Kagiso Rabada', displayStats: '3/33 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/116.png' },
+                                    { name: 'Mohammed Siraj', displayStats: '1/25 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/63.png' },
+                                    { name: 'Prasidh Krishna', displayStats: '1/54 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/150.png' }
+                                ]
+                            },
+                            {
+                                team: 'GT', score: '100 (15.5)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/aTE8G7q-OcAobWvDd6sizQ_96x96.png',
+                                batters: [
+                                    { name: 'Washington Sundar', displayStats: '26 (17)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/20.png' },
+                                    { name: 'Shahrukh Khan', displayStats: '17 (13)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/590.png' },
+                                    { name: 'Shubman Gill', displayStats: '14 (13)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/62.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Ashwani Kumar', displayStats: '4/24 (4)', img: 'Players/Ashwani Kumar.webp' },
+                                    { name: 'Mitchell Santner', displayStats: '2/16 (3)', img: 'Players/Mitchell Santner.webp' },
+                                    { name: 'Allah Ghazanfar', displayStats: '2/17 (2.5)', img: 'Players/Am Ghazanfar.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'MI', extras: '7 (W 2, B 1, LB 4)', total: '199 (5 wkts, 20 ov)',
+                                yetToBat: 'Mitchell Santner • Krish Bhagat • Jasprit Bumrah • Allah Ghazanfar • Ashwani Kumar (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '10/1 (D. Malewar, 1.5 ov) • 25/2 (Q. de Kock, 3.3 ov) • 44/3 (S. Yadav, 5.5 ov) • 98/4 (N. Dhir, 12.3 ov) • 177/5 (H. Pandya, 18.5 ov)',
+                                batters: [
+                                    { name: 'Quinton de Kock', role: '(Wk)', runs: 13, balls: 11, fours: 1, sixes: 1, sr: '118.18', status: 'c & b Kagiso Rabada', img: 'Players/Quinton De Kock.webp' },
+                                    { name: 'Danish Malewar', runs: 2, balls: 4, fours: 0, sixes: 0, sr: '50.00', status: 'lbw b Kagiso Rabada', img: 'Players/Danish Malewar.webp' },
+                                    { name: 'Naman Dhir', runs: 45, balls: 32, fours: 6, sixes: 1, sr: '140.63', status: 'c Kagiso Rabada b Prasidh Krishna', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 15, balls: 10, fours: 1, sixes: 1, sr: '150.00', status: 'b Kagiso Rabada', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Tilak Varma', runs: 101, balls: 45, fours: 8, sixes: 7, sr: '224.44', status: 'not out', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 15, balls: 16, fours: 1, sixes: 0, sr: '93.75', status: 'c Glenn Phillips b Mohammed Siraj', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Sherfane Rutherford', runs: 1, balls: 2, fours: 0, sixes: 0, sr: '50.00', status: 'not out', img: 'Players/Sherfane Rutherford.webp', icon: 'out' }
+                                ],
+                                bowlers: [
+                                    { name: 'Mohammed Siraj', overs: '4.0', m: '0', runs: '25', wickets: '1', econ: '6.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/63.png' },
+                                    { name: 'Kagiso Rabada', overs: '4.0', m: '0', runs: '33', wickets: '3', econ: '8.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/116.png' },
+                                    { name: 'Ashok Sharma', overs: '3.0', m: '0', runs: '38', wickets: '0', econ: '12.67', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/150.png' },
+                                    { name: 'Rashid Khan', overs: '4.0', m: '0', runs: '31', wickets: '0', econ: '7.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/218.png' },
+                                    { name: 'Prasidh Krishna', overs: '4.0', m: '0', runs: '54', wickets: '1', econ: '13.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/150.png', icon: 'out' },
+                                    { name: 'Washington Sundar', overs: '1.0', m: '0', runs: '13', wickets: '0', econ: '13.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/20.png' }
+                                ]
+                            },
+                            {
+                                team: 'GT', extras: '7 (W 7)', total: '100 (10 wkts, 15.5 ov)',
+                                yetToBat: 'Prasidh Krishna <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '0/1 (S. Sudharsan, 0.1 ov) • 5/2 (J. Buttler, 1.2 ov) • 40/3 (S. Gill, 4.4 ov) • 54/4 (W. Sundar, 7.2 ov) • 55/5 (G. Phillips, 7.4 ov) • 75/6 (R. Tewatia, 10.5 ov) • 85/7 (R. Khan, 12.2 ov) • 88/8 (S. Khan, 12.6 ov) • 99/9 (K. Rabada, 15.2 ov) • 100/10 (M. Siraj, 15.5 ov)',
+                                batters: [
+                                    { name: 'Sai Sudharsan', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Krish Bhagat b Jasprit Bumrah', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/976.png' },
+                                    { name: 'Shubman Gill', role: '(C)', runs: 14, balls: 13, fours: 3, sixes: 0, sr: '107.69', status: 'c Naman Dhir b Ashwani Kumar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/62.png' },
+                                    { name: 'Jos Buttler', role: '(Wk)', runs: 5, balls: 6, fours: 1, sixes: 0, sr: '83.33', status: 'lbw b Hardik Pandya', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/182.png' },
+                                    { name: 'Washington Sundar', runs: 26, balls: 17, fours: 5, sixes: 0, sr: '152.94', status: 'c Naman Dhir b Mitchell Santner', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/20.png' },
+                                    { name: 'Glenn Phillips', runs: 6, balls: 8, fours: 0, sixes: 0, sr: '75.00', status: 'c & b Mitchell Santner', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/635.png' },
+                                    { name: 'Rahul Tewatia', role: '(IP)', runs: 8, balls: 11, fours: 1, sixes: 0, sr: '72.73', status: 'c Quinton de Kock b Ashwani Kumar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/120.png', icon: 'in' },
+                                    { name: 'Shahrukh Khan', runs: 17, balls: 13, fours: 1, sixes: 1, sr: '130.77', status: 'c Naman Dhir b Ashwani Kumar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/590.png' },
+                                    { name: 'Rashid Khan', runs: 4, balls: 6, fours: 0, sixes: 0, sr: '66.67', status: 'c sub b Ashwani Kumar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/218.png' },
+                                    { name: 'Kagiso Rabada', runs: 12, balls: 14, fours: 2, sixes: 0, sr: '85.71', status: 'st Quinton de Kock b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/116.png' },
+                                    { name: 'Ashok Sharma', runs: 1, balls: 3, fours: 0, sixes: 0, sr: '33.33', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/980.png' },
+                                    { name: 'Mohammed Siraj', runs: 0, balls: 3, fours: 0, sixes: 0, sr: '0.00', status: 'lbw b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/63.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Jasprit Bumrah', overs: '3.0', m: '0', runs: '15', wickets: '1', econ: '5.00', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '1.0', m: '0', runs: '18', wickets: '1', econ: '18.00', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Krish Bhagat', overs: '2.0', m: '0', runs: '10', wickets: '0', econ: '5.00', img: 'Players/Krish Bhagat.webp' },
+                                    { name: 'Ashwani Kumar', role: '(IP)', overs: '4.0', m: '0', runs: '24', wickets: '4', econ: '6.00', img: 'Players/Ashwani Kumar.webp', icon: 'in' },
+                                    { name: 'Allah Ghazanfar', overs: '2.5', m: '0', runs: '17', wickets: '2', econ: '6.00', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Mitchell Santner', overs: '3.0', m: '0', runs: '16', wickets: '2', econ: '5.33', img: 'Players/Mitchell Santner.webp' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 4 Apr', teams: [{ name: 'MI', score: '162/6 (20)' }, { name: 'DC', score: '164/4 (18.1)' }], result: 'DC won by 6 wickets (11 balls left)', t20: 'T20 8 of 74' },
+                    toss: { winner: 'DC', decision: 'bowl' }, venue: 'Arun Jaitley Stadium, Delhi',
+                    
+                    summaryData: {
+                        playerOfMatch: { name: 'Sameer Rizvi', team: 'DC', stats: '90 (51)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1229.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'MI', score: '162/6 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Suryakumar Yadav', displayStats: '51 (36)', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Rohit Sharma', displayStats: '35 (26)', img: 'Players/Rohit Sharma.webp' },
+                                    { name: 'Naman Dhir', displayStats: '28 (21)', img: 'Players/Naman Dhir.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Mukesh Kumar', displayStats: '2/26 (3)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1462.png' },
+                                    { name: 'Axar Patel', displayStats: '1/22 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/110.png' },
+                                    { name: 'Vipraj Nigam', displayStats: '1/24 (3)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3560.png' }
+                                ]
+                            },
+                            {
+                                team: 'DC', score: '164/4 (18.1)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/HzUX6_c8j7pwBCetmct2FQ_96x96.png',
+                                batters: [
+                                    { name: 'Sameer Rizvi', displayStats: '90 (51)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1229.png' },
+                                    { name: 'Pathum Nissanka', displayStats: '44 (30)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/618.png' },
+                                    { name: 'David Miller', displayStats: '21 (18)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/128.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Deepak Chahar', displayStats: '1/20 (3)', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Mitchell Santner', displayStats: '1/22 (3)', img: 'Players/Mitchell Santner.webp' },
+                                    { name: 'Corbin Bosch', displayStats: '1/39 (3.1)', img: 'Players/Corbin Bosch.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'MI', extras: '5 (W 4, LB 1)', total: '162 (6 wkts, 20 ov)',
+                                yetToBat: 'Shardul Thakur • Deepak Chahar • Jasprit Bumrah • Mayank Markande (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '18/1 (R. Rickelton, 2.3 ov) • 18/2 (T. Varma, 2.5 ov) • 71/3 (R. Sharma, 9.3 ov) • 85/4 (S. Rutherford, 11.5 ov) • 122/5 (S. Yadav, 15.3 ov) • 146/6 (N. Dhir, 18.4 ov)',
+                                batters: [
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 9, balls: 11, fours: 2, sixes: 0, sr: '81.82', status: 'c Axar Patel b Mukesh Kumar', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Rohit Sharma', runs: 35, balls: 26, fours: 5, sixes: 1, sr: '134.62', status: 'c Nitish Rana b Axar Patel', img: 'Players/Rohit Sharma.webp', icon: 'out' },
+                                    { name: 'Tilak Varma', runs: 0, balls: 2, fours: 0, sixes: 0, sr: '0.00', status: 'c & b Mukesh Kumar', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Suryakumar Yadav', role: '(C)', runs: 51, balls: 36, fours: 3, sixes: 2, sr: '141.67', status: 'lbw b Lungi Ngidi', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Sherfane Rutherford', runs: 5, balls: 7, fours: 1, sixes: 0, sr: '71.43', status: 'c Mukesh Kumar b Vipraj Nigam', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Naman Dhir', runs: 28, balls: 21, fours: 2, sixes: 1, sr: '133.33', status: 'c Tristan Stubbs b T. Natarajan', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Mitchell Santner', runs: 18, balls: 13, fours: 2, sixes: 0, sr: '138.46', status: 'not out', img: 'Players/Mitchell Santner.webp' },
+                                    { name: 'Corbin Bosch', runs: 11, balls: 4, fours: 2, sixes: 0, sr: '275.00', status: 'not out', img: 'Players/Corbin Bosch.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Mukesh Kumar', overs: '3.0', m: '0', runs: '26', wickets: '2', econ: '8.67', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1462.png', icon: 'out' },
+                                    { name: 'Lungi Ngidi', overs: '4.0', m: '0', runs: '34', wickets: '1', econ: '8.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/99.png' },
+                                    { name: 'Axar Patel', role: '(C)', overs: '4.0', m: '0', runs: '22', wickets: '1', econ: '5.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/110.png' },
+                                    { name: 'Vipraj Nigam', overs: '3.0', m: '0', runs: '24', wickets: '1', econ: '8.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3560.png' },
+                                    { name: 'Kuldeep Yadav', overs: '3.0', m: '0', runs: '31', wickets: '0', econ: '10.33', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/14.png' },
+                                    { name: 'T. Natarajan', overs: '3.0', m: '0', runs: '24', wickets: '1', econ: '8.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/224.png' }
+                                ]
+                            },
+                            {
+                                team: 'DC', extras: '5 (W 4, LB 1)', total: '164 (4 wkts, 18.1 ov)',
+                                yetToBat: 'Axar Patel (C) • Vipraj Nigam • Kuldeep Yadav • Lungi Ngidi • T. Natarajan • Mukesh Kumar <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '2/1 (KL Rahul, 0.4 ov) • 7/2 (N. Rana, 1.4 ov) • 73/3 (P. Nissanka, 9.5 ov) • 151/4 (S. Rizvi, 16.2 ov)',
+                                batters: [
+                                    { name: 'KL Rahul', role: '(Wk)', runs: 1, balls: 3, fours: 0, sixes: 0, sr: '33.33', status: 'c Ryan Rickelton b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/19.png' },
+                                    { name: 'Pathum Nissanka', runs: 44, balls: 30, fours: 6, sixes: 1, sr: '146.67', status: 'c Mayank Markande b Mitchell Santner', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/618.png' },
+                                    { name: 'Nitish Rana', runs: 0, balls: 3, fours: 0, sixes: 0, sr: '0.00', status: 'run out (Jasprit Bumrah)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/148.png' },
+                                    { name: 'Sameer Rizvi', role: '(IP)', runs: 90, balls: 51, fours: 7, sixes: 7, sr: '176.47', status: 'c Tilak Varma b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1229.png', icon: 'in' },
+                                    { name: 'David Miller', runs: 21, balls: 18, fours: 4, sixes: 0, sr: '116.67', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/128.png' },
+                                    { name: 'Tristan Stubbs', runs: 3, balls: 4, fours: 0, sixes: 0, sr: '75.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1017.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Deepak Chahar', overs: '3.0', m: '0', runs: '20', wickets: '1', econ: '6.67', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '21', wickets: '0', econ: '5.25', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Mitchell Santner', overs: '3.0', m: '0', runs: '22', wickets: '1', econ: '7.33', img: 'Players/Mitchell Santner.webp' },
+                                    { name: 'Shardul Thakur', overs: '3.0', m: '0', runs: '41', wickets: '0', econ: '13.67', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Mayank Markande', role: '(IP)', overs: '2.0', m: '0', runs: '20', wickets: '0', econ: '10.00', img: 'Players/Mayanak Markande.webp', icon: 'in' },
+                                    { name: 'Corbin Bosch', overs: '3.1', m: '0', runs: '39', wickets: '1', econ: '12.32', img: 'Players/Corbin Bosch.webp' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 7 May', teams: [{ name: 'RR', score: '150/3 (11)' }, { name: 'MI', score: '123/9 (11)' }], result: 'RR won by 27 runs', t20: 'T20 13 of 74' },
+                    toss: { winner: 'MI', decision: 'bowl' }, venue: 'Barsapara Stadium, Guwahati',
+                    summaryData: {
+                        playerOfMatch: { name: 'Yashasvi Jaiswal', team: 'RR', stats: '77* (32)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/533.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'RR', score: '150/3 (11)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/GqIU6xhQAnCpy_Cbr2LZRA_96x96.png',
+                                batters: [
+                                    { name: 'Yashasvi Jaiswal', displayStats: '77* (32)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/533.png' },
+                                    { name: 'Vaibhav Sooryavanshi', displayStats: '39 (14)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3498.png' },
+                                    { name: 'Riyan Parag', displayStats: '20 (10)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/189.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Allah Ghazanfar', displayStats: '2/21 (2)', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Shardul Thakur', displayStats: '1/36 (2)', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '0/17 (2)', img: 'Players/Hardik pandya.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', score: '123/9 (11)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Sherfane Rutherford', displayStats: '25 (8)', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Naman Dhir', displayStats: '25 (13)', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Tilak Varma', displayStats: '14 (10)', img: 'Players/Tilak Varma.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Nandre Burger', displayStats: '2/21 (2)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2806.png' },
+                                    { name: 'Ravi Bishnoi', displayStats: '2/25 (2)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/520.png' },
+                                    { name: 'Sandeep Sharma', displayStats: '2/26 (3)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/220.png' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'RR', extras: '6 (W 6)', total: '150 (3 wkts, 11 ov)',
+                                yetToBat: 'Donovan Ferreira <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span> • Ravindra Jadeja • Jofra Archer • Nandre Burger • Tushar Deshpande • Sandeep Sharma • Ravi Bishnoi (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '80/1 (V. Sooryavanshi, 4.6 ov) • 84/2 (D. Jurel, 5.4 ov) • 121/3 (R. Parag, 8.5 ov)',
+                                batters: [
+                                    { name: 'Yashasvi Jaiswal', runs: 77, balls: 32, fours: 10, sixes: 4, sr: '240.63', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/533.png' },
+                                    { name: 'Vaibhav Sooryavanshi', runs: 39, balls: 14, fours: 1, sixes: 5, sr: '278.57', status: 'c Tilak Varma b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3498.png' },
+                                    { name: 'Dhruv Jurel', role: '(Wk)', runs: 2, balls: 3, fours: 0, sixes: 0, sr: '66.67', status: 'lbw b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1004.png' },
+                                    { name: 'Riyan Parag', role: '(C)', runs: 20, balls: 10, fours: 1, sixes: 2, sr: '200.00', status: 'c Tilak Varma b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/189.png' },
+                                    { name: 'Shimron Hetmyer', runs: 6, balls: 7, fours: 0, sixes: 0, sr: '85.71', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/210.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Deepak Chahar', overs: '1.0', m: '0', runs: '22', wickets: '0', econ: '22.00', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '3.0', m: '0', runs: '32', wickets: '0', econ: '10.67', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Trent Boult', overs: '1.0', m: '0', runs: '22', wickets: '0', econ: '22.00', img: 'Players/Trent Boult.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '2.0', m: '0', runs: '17', wickets: '0', econ: '8.50', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Shardul Thakur', overs: '2.0', m: '0', runs: '36', wickets: '1', econ: '18.00', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Allah Ghazanfar', icon: 'out', overs: '2.0', m: '0', runs: '21', wickets: '2', econ: '10.50', img: 'Players/Am Ghazanfar.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', extras: '11 (W 6, B 1, LB 4)', total: '123 (9 wkts, 11 ov)',
+                                yetToBat: 'Allah Ghazanfar <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '10/1 (R. Rickelton, 0.6 ov) • 20/2 (S. Yadav, 1.4 ov) • 22/3 (R. Sharma, 2.3 ov) • 41/4 (H. Pandya, 4.3 ov) • 48/5 (T. Varma, 4.6 ov) • 93/6 (S. Rutherford, 7.5 ov) • 103/7 (N. Dhir, 8.5 ov) • 111/8 (S. Thakur, 9.4 ov) • 116/9 (T. Boult, 10.1 ov)',
+                                batters: [
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 8, balls: 4, fours: 0, sixes: 1, sr: '200.00', status: 'c Dhruv Jurel b Jofra Archer', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Rohit Sharma', runs: 5, balls: 6, fours: 0, sixes: 0, sr: '83.33', status: 'lbw b Sandeep Sharma', img: 'Players/Rohit Sharma.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 6, balls: 3, fours: 0, sixes: 1, sr: '200.00', status: 'c Jofra Archer b Nandre Burger', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Tilak Varma', runs: 14, balls: 10, fours: 2, sixes: 0, sr: '140.00', status: 'c Shimron Hetmyer b Ravi Bishnoi', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 9, balls: 6, fours: 2, sixes: 0, sr: '150.00', status: 'c Yashasvi Jaiswal b Ravi Bishnoi', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Naman Dhir', runs: 25, balls: 13, fours: 3, sixes: 1, sr: '192.31', status: 'c Ravi Bishnoi b Nandre Burger', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Sherfane Rutherford', role: '(IP)', icon: 'in', runs: 25, balls: 8, fours: 2, sixes: 2, sr: '312.50', status: 'c Sandeep Sharma b Tushar Deshpande', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Shardul Thakur', runs: 8, balls: 7, fours: 1, sixes: 0, sr: '114.29', status: 'c Dhruv Jurel b Sandeep Sharma', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Deepak Chahar', runs: 6, balls: 5, fours: 1, sixes: 0, sr: '120.00', status: 'not out', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Trent Boult', runs: 1, balls: 2, fours: 0, sixes: 0, sr: '50.00', status: 'run out (Jofra Archer)', img: 'Players/Trent Boult.webp' },
+                                    { name: 'Jasprit Bumrah', runs: 5, balls: 2, fours: 1, sixes: 0, sr: '250.00', status: 'not out', img: 'Players/Jasprit Bumrah.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Jofra Archer', overs: '2.0', m: '0', runs: '17', wickets: '1', econ: '8.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/181.png' },
+                                    { name: 'Nandre Burger', overs: '2.0', m: '0', runs: '21', wickets: '2', econ: '10.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2806.png' },
+                                    { name: 'Sandeep Sharma', overs: '3.0', m: '0', runs: '26', wickets: '2', econ: '8.67', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/220.png' },
+                                    { name: 'Tushar Deshpande', overs: '2.0', m: '0', runs: '29', wickets: '1', econ: '14.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/539.png' },
+                                    { name: 'Ravi Bishnoi', role: '(IP)', icon: 'in', overs: '2.0', m: '0', runs: '25', wickets: '2', econ: '12.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/520.png' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 12 Apr', teams: [{ name: 'RCB', score: '240/4 (20)' }, { name: 'MI', score: '222/5 (20)' }], result: 'RCB won by 18 runs', t20: 'T20 20 of 74' },
+                    toss: { winner: 'MI', decision: 'bowl' }, venue: 'Wankhede Stadium, Mumbai',
+                    summaryData: {
+                        playerOfMatch: { name: 'Phil Salt', team: 'RCB', stats: '78 (36)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1220.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'RCB', score: '240/4 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/xUS54-BA0dFZPMtbCiHkzQ_96x96.png', 
+                                batters: [
+                                    { name: 'Phil Salt', displayStats: '78 (36)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1220.png' },
+                                    { name: 'Rajat Patidar', displayStats: '53 (20)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/597.png' },
+                                    { name: 'Virat Kohli', displayStats: '50 (38)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Shardul Thakur', displayStats: '1/32 (2)', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '1/39 (4)', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Mitchell Santner', displayStats: '1/43 (4)', img: 'Players/Mitchell Santner.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', score: '222/5 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Sherfane Rutherford', displayStats: '71* (31)', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '40 (22)', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Ryan Rickelton', displayStats: '37 (22)', img: 'Players/Ryan Rickelton.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Suyash Sharma', displayStats: '2/47 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1932.png' },
+                                    { name: 'Rasikh Salam', displayStats: '1/23 (2.5)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/172.png' },
+                                    { name: 'Krunal Pandya', displayStats: '1/26 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/17.png' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'RCB', extras: '13 (NB 1, W 11, LB 1)', total: '240 (4 wkts, 20 ov)',
+                                yetToBat: 'Devdutt Padikkal • Krunal Pandya • Bhuvneshwar Kumar • Jacob Duffy • Suyash Sharma • Rasikh Salam (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '120/1 (P. Salt, 10.5 ov) • 185/2 (V. Kohli, 14.4 ov) • 194/3 (R. Patidar, 15.6 ov) • 231/4 (J. Sharma, 19.2 ov)',
+                                batters: [
+                                    { name: 'Phil Salt', runs: 78, balls: 36, fours: 6, sixes: 6, sr: '216.67', status: 'c Hardik Pandya b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1220.png' },
+                                    { name: 'Virat Kohli', runs: 50, balls: 38, fours: 5, sixes: 1, sr: '131.58', status: 'c Suryakumar Yadav b Hardik Pandya', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2.png' },
+                                    { name: 'Rajat Patidar', role: '(C)', runs: 53, balls: 20, fours: 4, sixes: 5, sr: '265.00', status: 'c Tilak Varma b Mitchell Santner', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/597.png' },
+                                    { name: 'Tim David', runs: 34, balls: 16, fours: 2, sixes: 3, sr: '212.50', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/636.png', icon: 'out' },
+                                    { name: 'Jitesh Sharma', role: '(Wk)', runs: 10, balls: 9, fours: 1, sixes: 0, sr: '111.11', status: 'lbw b Trent Boult', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1000.png' },
+                                    { name: 'Romario Shepherd', runs: 2, balls: 2, fours: 0, sixes: 0, sr: '100.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/371.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Trent Boult', overs: '4.0', m: '0', runs: '50', wickets: '1', econ: '12.50', img: 'Players/Trent Boult.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '4.0', m: '0', runs: '39', wickets: '1', econ: '9.75', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '35', wickets: '0', econ: '8.75', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Mitchell Santner', overs: '4.0', m: '0', runs: '43', wickets: '1', econ: '10.75', img: 'Players/Mitchell Santner.webp' },
+                                    { name: 'Mayank Markande', overs: '2.0', m: '0', runs: '40', wickets: '0', econ: '20.00', img: 'Players/Mayanak Markande.webp', icon: 'out' },
+                                    { name: 'Shardul Thakur', overs: '2.0', m: '0', runs: '32', wickets: '1', econ: '16.00', img: 'Players/Shardul Thakur.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', extras: '12 (NB 1, W 9, LB 2)', total: '222 (5 wkts, 20 ov)',
+                                yetToBat: 'Shardul Thakur • Jasprit Bumrah • Trent Boult • Mayank Markande <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '72/1 (R. Rickelton, 7.1 ov) • 74/2 (T. Varma, 7.5 ov) • 121/3 (S. Yadav, 12.2 ov) • 145/4 (H. Pandya, 14.4 ov) • 154/5 (N. Dhir, 15.3 ov)',
+                                batters: [
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 37, balls: 22, fours: 3, sixes: 3, sr: '168.18', status: 'c Bhuvneshwar Kumar b Suyash Sharma', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Rohit Sharma', runs: 19, balls: 13, fours: 2, sixes: 1, sr: '146.15', status: 'retired hurt', img: 'Players/Rohit Sharma.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 33, balls: 22, fours: 5, sixes: 0, sr: '150.00', status: 'c Rasikh Salam b Krunal Pandya', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Tilak Varma', runs: 1, balls: 3, fours: 0, sixes: 0, sr: '33.33', status: 'c Jacob Duffy b Suyash Sharma', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 40, balls: 22, fours: 6, sixes: 1, sr: '181.82', status: 'c Romario Shepherd b Jacob Duffy', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Sherfane Rutherford', role: '(IP)', icon: 'in', runs: 71, balls: 31, fours: 1, sixes: 9, sr: '229.03', status: 'not out', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Naman Dhir', runs: 1, balls: 2, fours: 0, sixes: 0, sr: '50.00', status: 'c Rajat Patidar b Rasikh Salam', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Mitchell Santner', runs: 8, balls: 6, fours: 1, sixes: 0, sr: '133.33', status: 'not out', img: 'Players/Mitchell Santner.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Jacob Duffy', overs: '4.0', m: '0', runs: '58', wickets: '1', econ: '14.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1701.png' },
+                                    { name: 'Bhuvneshwar Kumar', overs: '4.0', m: '0', runs: '38', wickets: '0', econ: '9.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/15.png' },
+                                    { name: 'Rasikh Salam', role: '(IP)', icon: 'in', overs: '2.5', m: '0', runs: '23', wickets: '1', econ: '8.12', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/172.png' },
+                                    { name: 'Krunal Pandya', overs: '4.0', m: '0', runs: '26', wickets: '1', econ: '6.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/17.png' },
+                                    { name: 'Suyash Sharma', overs: '4.0', m: '0', runs: '47', wickets: '2', econ: '11.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1932.png' },
+                                    { name: 'Romario Shepherd', overs: '1.1', m: '0', runs: '28', wickets: '0', econ: '24.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/371.png' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 16 Apr', teams: [{ name: 'MI', score: '195/6 (20)' }, { name: 'PBKS', score: '198/3 (16.3)' }], result: 'PBKS won by 7 wickets (21 balls left)', t20: 'T20 24 of 74' },
+                    toss: { winner: 'PBKS', decision: 'bowl' }, venue: 'Wankhede Stadium, Mumbai',
+                    summaryData: {
+                        playerOfMatch: { name: 'Arshdeep Singh', team: 'PBKS', stats: '3/22 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/125.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'MI', score: '195/6 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Quinton de Kock', displayStats: '112* (60)', img: 'Players/Quinton De Kock.webp' },
+                                    { name: 'Naman Dhir', displayStats: '50 (31)', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '14 (12)', img: 'Players/Hardik pandya.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Arshdeep Singh', displayStats: '3/22 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/125.png' },
+                                    { name: 'Shashank Singh', displayStats: '1/19 (2)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/191.png' },
+                                    { name: 'Marco Jansen', displayStats: '1/30 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/586.png' }
+                                ]
+                            },
+                            {
+                                team: 'PBKS', score: '198/3 (16.3)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XUAb4iA3XozYbH_cXQCryQ_48x48.png',
+                                batters: [
+                                    { name: 'Prabhsimran Singh', displayStats: '80* (39)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/137.png' },
+                                    { name: 'Shreyas Iyer', displayStats: '66 (35)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/12.png' },
+                                    { name: 'Cooper Connolly', displayStats: '17 (12)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/848.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Allah Ghazanfar', displayStats: '2/31 (4)', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Shardul Thakur', displayStats: '1/42 (3)', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '0/39 (3)', img: 'Players/Hardik pandya.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'MI', extras: '8 (W 4, LB 4)', total: '195 (6 wkts, 20 ov)',
+                                yetToBat: 'Shardul Thakur • Deepak Chahar • Jasprit Bumrah • Allah Ghazanfar (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '12/1 (R. Rickelton, 2.1 ov) • 12/2 (S. Yadav, 2.2 ov) • 134/3 (N. Dhir, 13.4 ov) • 175/4 (H. Pandya, 17.3 ov) • 182/5 (S. Rutherford, 18.5 ov) • 193/6 (T. Varma, 19.5 ov)',
+                                batters: [
+                                    { name: 'Ryan Rickelton', runs: 2, balls: 8, fours: 0, sixes: 0, sr: '25.00', status: 'c Shashank Singh b Arshdeep Singh', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Quinton de Kock', role: '(Wk)', runs: 112, balls: 60, fours: 8, sixes: 7, sr: '186.67', status: 'not out', img: 'Players/Quinton De Kock.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Yuzvendra Chahal b Arshdeep Singh', img: 'Players/Suryakumar Yadav.webp', icon: 'out' },
+                                    { name: 'Naman Dhir', runs: 50, balls: 31, fours: 3, sixes: 3, sr: '161.29', status: 'c Xavier Bartlett b Shashank Singh', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 14, balls: 12, fours: 0, sixes: 1, sr: '116.67', status: 'c Xavier Bartlett b Marco Jansen', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Sherfane Rutherford', runs: 1, balls: 5, fours: 0, sixes: 0, sr: '20.00', status: 'b Arshdeep Singh', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Tilak Varma', runs: 8, balls: 3, fours: 2, sixes: 0, sr: '266.67', status: 'run out (Vijaykumar Vyshak)', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Mayank Rawat', runs: 0, balls: 0, fours: 0, sixes: 0, sr: '-', status: 'not out', img: 'Players/Mayank Rawat.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Arshdeep Singh', overs: '4.0', m: '0', runs: '22', wickets: '3', econ: '5.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/125.png' },
+                                    { name: 'Marco Jansen', overs: '4.0', m: '0', runs: '30', wickets: '1', econ: '7.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/586.png' },
+                                    { name: 'Xavier Bartlett', overs: '4.0', m: '0', runs: '39', wickets: '0', econ: '9.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3572.png' },
+                                    { name: 'Vijaykumar Vyshak', overs: '3.0', m: '0', runs: '38', wickets: '0', econ: '12.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2034.png' },
+                                    { name: 'Yuzvendra Chahal', overs: '3.0', m: '0', runs: '45', wickets: '0', econ: '15.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/10.png' },
+                                    { name: 'Shashank Singh', overs: '2.0', m: '0', runs: '19', wickets: '1', econ: '9.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/191.png' }
+                                ]
+                            },
+                            {
+                                team: 'PBKS', extras: '10 (NB 1, W 9)', total: '198 (3 wkts, 16.3 ov)',
+                                yetToBat: 'Shashank Singh • Marco Jansen • Xavier Bartlett • Vijaykumar Vyshak • Arshdeep Singh • Yuzvendra Chahal',
+                                fow: '27/1 (P. Arya, 2.2 ov) • 45/2 (C. Connolly, 4.3 ov) • 184/3 (S. Iyer, 15.3 ov)',
+                                batters: [
+                                    { name: 'Priyansh Arya', runs: 15, balls: 9, fours: 2, sixes: 1, sr: '166.67', status: 'c Deepak Chahar b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3571.png' },
+                                    { name: 'Prabhsimran Singh', role: '(Wk)', runs: 80, balls: 39, fours: 11, sixes: 2, sr: '205.13', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/137.png' },
+                                    { name: 'Cooper Connolly', runs: 17, balls: 12, fours: 1, sixes: 2, sr: '141.67', status: 'c Quinton de Kock b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/848.png' },
+                                    { name: 'Shreyas Iyer', role: '(C)', runs: 66, balls: 35, fours: 5, sixes: 4, sr: '188.57', status: 'c Naman Dhir b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/12.png' },
+                                    { name: 'Marcus Stoinis', runs: 10, balls: 5, fours: 2, sixes: 0, sr: '200.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/23.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Deepak Chahar', overs: '2.3', m: '0', runs: '45', wickets: '0', econ: '18.00', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '41', wickets: '0', econ: '10.25', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Allah Ghazanfar', role: '(IP)', icon: 'in', overs: '4.0', m: '0', runs: '31', wickets: '2', econ: '7.75', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '3.0', m: '0', runs: '39', wickets: '0', econ: '13.00', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Shardul Thakur', overs: '3.0', m: '0', runs: '42', wickets: '1', econ: '14.00', img: 'Players/Shardul Thakur.webp' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 23 Apr', teams: [{ name: 'CSK', score: '207/6 (20)' }, { name: 'MI', score: '104 (19)' }], result: 'CSK won by 103 runs', t20: 'T20 33 of 74' },
+                    toss: { winner: 'MI', decision: 'bowl' }, venue: 'Wankhede Stadium, Mumbai',
+                    summaryData: {
+                        playerOfMatch: { name: 'Sanju Samson', team: 'CSK', stats: '101* (54)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/190.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'CSK', score: '207/6 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/5G8eFjkPKNalIgL2FOtovg_96x96.png',
+                                batters: [
+                                    { name: 'Sanju Samson', displayStats: '101* (54)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/190.png' },
+                                    { name: 'Ruturaj Gaikwad', displayStats: '22 (14)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/102.png' },
+                                    { name: 'Dewald Brevis', displayStats: '21 (11)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/797.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Allah Ghazanfar', displayStats: '2/25 (4)', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Ashwani Kumar', displayStats: '2/37 (4)', img: 'Players/Ashwani Kumar.webp' },
+                                    { name: 'Jasprit Bumrah', displayStats: '1/31 (4)', img: 'Players/Jasprit Bumrah.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', score: '104 (19)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Tilak Varma', displayStats: '37 (29)', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Suryakumar Yadav', displayStats: '36 (30)', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Quinton de Kock', displayStats: '7 (10)', img: 'Players/Quinton De Kock.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Akeal Hosein', displayStats: '4/17 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/722.png' },
+                                    { name: 'Noor Ahmad', displayStats: '2/24 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/975.png' },
+                                    { name: 'Gurjapneet Singh', displayStats: '1/7 (2)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2256.png' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'CSK', extras: '9 (NB 3, W 5, LB 1)', total: '207 (6 wkts, 20 ov)',
+                                yetToBat: 'Noor Ahmad • Anshul Kamboj • Gurjapneet Singh • Mukesh Choudhary',
+                                fow: '32/1 (R. Gaikwad, 2.6 ov) • 72/2 (S. Khan, 5.4 ov) • 91/3 (S. Dube, 8.1 ov) • 122/4 (D. Brevis, 10.6 ov) • 165/5 (K. Sharma, 16.5 ov) • 181/6 (J. Overton, 17.6 ov)',
+                                batters: [
+                                    { name: 'Sanju Samson', role: '(Wk)', runs: 101, balls: 54, fours: 10, sixes: 6, sr: '187.04', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/190.png' },
+                                    { name: 'Ruturaj Gaikwad', role: '(C)', runs: 22, balls: 14, fours: 3, sixes: 1, sr: '157.14', status: 'c Tilak Varma b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/102.png' },
+                                    { name: 'Sarfaraz Khan', runs: 14, balls: 8, fours: 3, sixes: 0, sr: '175.00', status: 'b Mitchell Santner', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/139.png' },
+                                    { name: 'Shivam Dube', runs: 5, balls: 8, fours: 0, sixes: 0, sr: '62.50', status: 'b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/211.png' },
+                                    { name: 'Dewald Brevis', runs: 21, balls: 11, fours: 1, sixes: 2, sr: '190.91', status: 'c Jasprit Bumrah b Ashwani Kumar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/797.png' },
+                                    { name: 'Kartik Sharma', icon: 'out', runs: 18, balls: 19, fours: 0, sixes: 2, sr: '94.74', status: 'c Mitchell Santner b Jasprit Bumrah', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4540.png' },
+                                    { name: 'Jamie Overton', runs: 15, balls: 7, fours: 2, sixes: 1, sr: '214.29', status: 'c Naman Dhir b Ashwani Kumar', img: 'https://gallery.chennaisuperkings.com/PROD/TEAM/Team25playerImgNoBg_1773208844367.png' },
+                                    { name: 'Akeal Hosein', role: '(IP)', icon: 'in', runs: 2, balls: 2, fours: 0, sixes: 0, sr: '100.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/722.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '31', wickets: '1', econ: '7.75', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '2.0', m: '0', runs: '38', wickets: '0', econ: '19.00', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Allah Ghazanfar', icon: 'out', overs: '4.0', m: '0', runs: '25', wickets: '2', econ: '6.25', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Mitchell Santner', overs: '4.0', m: '0', runs: '44', wickets: '1', econ: '11.00', img: 'Players/Mitchell Santner.webp' },
+                                    { name: 'Ashwani Kumar', overs: '4.0', m: '0', runs: '37', wickets: '2', econ: '9.25', img: 'Players/Ashwani Kumar.webp' },
+                                    { name: 'Krish Bhagat', overs: '2.0', m: '0', runs: '31', wickets: '0', econ: '15.50', img: 'Players/Krish Bhagat.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', extras: '7 (W 6, LB 1)', total: '104 (10 wkts, 19 ov)',
+                                yetToBat: 'Mitchell Santner • Allah Ghazanfar <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '7/1 (D. Malewar, 0.6 ov) • 7/2 (Q. de Kock, 1.5 ov) • 11/3 (N. Dhir, 2.3 ov) • 84/4 (T. Varma, 11.5 ov) • 85/5 (H. Pandya, 12.1 ov) • 85/6 (S. Rutherford, 12.2 ov) • 87/7 (S. Yadav, 13.1 ov) • 100/8 (K. Bhagat, 16.6 ov) • 100/9 (S. Thakur, 17.1 ov) • 104/10 (J. Bumrah, 18.6 ov)',
+                                batters: [
+                                    { name: 'Quinton de Kock', role: '(Wk)', runs: 7, balls: 10, fours: 0, sixes: 1, sr: '70.00', status: 'b Mukesh Choudhary', img: 'Players/Quinton De Kock.webp' },
+                                    { name: 'Danish Malewar', role: '(IP)', icon: 'in', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Sanju Samson b Akeal Hosein', img: 'Players/Danish Malewar.webp' },
+                                    { name: 'Naman Dhir', runs: 0, balls: 3, fours: 0, sixes: 0, sr: '0.00', status: 'b Akeal Hosein', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 36, balls: 30, fours: 5, sixes: 0, sr: '120.00', status: 'c Sarfaraz Khan b Akeal Hosein', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Tilak Varma', runs: 37, balls: 29, fours: 5, sixes: 0, sr: '127.59', status: 'b Akeal Hosein', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 1, balls: 2, fours: 0, sixes: 0, sr: '50.00', status: 'c Mukesh Choudhary b Noor Ahmad', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Sherfane Rutherford', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Anshul Kamboj b Noor Ahmad', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Shardul Thakur', runs: 6, balls: 12, fours: 0, sixes: 0, sr: '50.00', status: 'c Dewald Brevis b Anshul Kamboj', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Krish Bhagat', runs: 7, balls: 15, fours: 0, sixes: 0, sr: '46.67', status: 'c Gurjapneet Singh b Jamie Overton', img: 'Players/Krish Bhagat.webp' },
+                                    { name: 'Ashwani Kumar', runs: 1, balls: 6, fours: 0, sixes: 0, sr: '16.67', status: 'not out', img: 'Players/Ashwani Kumar.webp' },
+                                    { name: 'Jasprit Bumrah', runs: 2, balls: 5, fours: 0, sixes: 0, sr: '40.00', status: 'c Sanju Samson b Gurjapneet Singh', img: 'Players/Jasprit Bumrah.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Akeal Hosein', role: '(IP)', icon: 'in', overs: '4.0', m: '1', runs: '17', wickets: '4', econ: '4.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/722.png' },
+                                    { name: 'Mukesh Choudhary', overs: '4.0', m: '0', runs: '31', wickets: '1', econ: '7.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/970.png' },
+                                    { name: 'Anshul Kamboj', overs: '3.0', m: '0', runs: '10', wickets: '1', econ: '3.33', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3106.png' },
+                                    { name: 'Noor Ahmad', overs: '4.0', m: '0', runs: '24', wickets: '2', econ: '6.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/975.png' },
+                                    { name: 'Jamie Overton', overs: '2.0', m: '0', runs: '14', wickets: '1', econ: '7.00', img: 'https://gallery.chennaisuperkings.com/PROD/TEAM/Team25playerImgNoBg_1773208844367.png' },
+                                    { name: 'Gurjapneet Singh', overs: '2.0', m: '0', runs: '7', wickets: '1', econ: '3.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2256.png' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 29 Apr', teams: [{ name: 'MI', score: '243/5 (20)' }, { name: 'SRH', score: '249/4 (18.4)' }], result: 'SRH won by 6 wickets (8 balls left)', t20: 'T20 41 of 74' },
+                    toss: { winner: 'MI', decision: 'bat' }, venue: 'Wankhede Stadium, Mumbai',
+                    summaryData: {
+                        playerOfMatch: { name: 'Heinrich Klaasen', team: 'SRH', stats: '65* (30)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/202.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'MI', score: '243/5 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Ryan Rickelton', displayStats: '123* (55)', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Will Jacks', displayStats: '46 (22)', img: 'Players/Will Jacks.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '31 (15)', img: 'Players/Hardik pandya.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Praful Hinge', displayStats: '2/54 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4558.png' },
+                                    { name: 'Eshan Malinga', displayStats: '1/29 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3339.png' },
+                                    { name: 'Nitish Kumar Reddy', displayStats: '1/31 (2)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1944.png' }
+                                ]
+                            },
+                            {
+                                team: 'SRH', score: '249/4 (18.4)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/G8X2_oEDO0k8U3_hXhB-yQ_96x96.png',
+                                batters: [
+                                    { name: 'Travis Head', displayStats: '76 (30)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/37.png' },
+                                    { name: 'Heinrich Klaasen', displayStats: '65* (30)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/202.png' },
+                                    { name: 'Abhishek Sharma', displayStats: '45 (24)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/212.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Allah Ghazanfar', displayStats: '2/51 (4)', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '1/39 (3.4)', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Trent Boult', displayStats: '1/41 (4)', img: 'Players/Trent Boult.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'MI', extras: '8 (W 7, LB 1)', total: '243 (5 wkts, 20 ov)',
+                                yetToBat: 'Trent Boult • Jasprit Bumrah • Allah Ghazanfar • Ashwani Kumar • Shardul Thakur (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '93/1 (W. Jacks, 7.1 ov) • 110/2 (S. Yadav, 8.3 ov) • 165/3 (N. Dhir, 13.4 ov) • 221/4 (H. Pandya, 18.1 ov) • 232/5 (T. Varma, 19.3 ov)',
+                                batters: [
+                                    { name: 'Will Jacks', runs: 46, balls: 22, fours: 5, sixes: 3, sr: '209.09', status: 'c Ishan Kishan b Nitish Kumar Reddy', img: 'Players/Will Jacks.webp' },
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 123, balls: 55, fours: 10, sixes: 8, sr: '223.64', status: 'not out', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 5, balls: 5, fours: 1, sixes: 0, sr: '100.00', status: 'c Abhishek Sharma b Eshan Malinga', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Naman Dhir', runs: 22, balls: 17, fours: 3, sixes: 0, sr: '129.41', status: 'c Harsh Dubey b Praful Hinge', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 31, balls: 15, fours: 2, sixes: 2, sr: '206.67', status: 'c Heinrich Klaasen b Sakib Hussain', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Tilak Varma', runs: 7, balls: 5, fours: 0, sixes: 1, sr: '140.00', status: 'c Heinrich Klaasen b Praful Hinge', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Robin Minz', icon: 'out', runs: 1, balls: 1, fours: 0, sixes: 0, sr: '100.00', status: 'not out', img: 'Players/Robin Minz.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Pat Cummins', role: '(C)', overs: '4.0', m: '0', runs: '39', wickets: '0', econ: '9.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/33.png' },
+                                    { name: 'Praful Hinge', overs: '4.0', m: '0', runs: '54', wickets: '2', econ: '13.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4558.png' },
+                                    { name: 'Eshan Malinga', overs: '4.0', m: '0', runs: '29', wickets: '1', econ: '7.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3339.png' },
+                                    { name: 'Harsh Dubey', overs: '3.0', m: '0', runs: '50', wickets: '0', econ: '16.67', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1494.png' },
+                                    { name: 'Sakib Hussain', icon: 'out', overs: '3.0', m: '0', runs: '39', wickets: '1', econ: '13.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3104.png' },
+                                    { name: 'Nitish Kumar Reddy', overs: '2.0', m: '0', runs: '31', wickets: '1', econ: '15.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1944.png' }
+                                ]
+                            },
+                            {
+                                team: 'SRH', extras: '12 (W 8, LB 4)', total: '249 (4 wkts, 18.4 ov)',
+                                yetToBat: 'Aniket Verma (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span> • Pat Cummins (C) • Harsh Dubey • Praful Hinge • Eshan Malinga • Sakib Hussain <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '129/1 (A. Sharma, 8.4 ov) • 129/2 (I. Kishan, 8.5 ov) • 133/3 (T. Head, 9.4 ov) • 213/4 (N. K. Reddy, 16.2 ov)',
+                                batters: [
+                                    { name: 'Abhishek Sharma', runs: 45, balls: 24, fours: 4, sixes: 3, sr: '187.50', status: 'c Trent Boult b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/212.png' },
+                                    { name: 'Travis Head', runs: 76, balls: 30, fours: 4, sixes: 8, sr: '253.33', status: 'c Will Jacks b Hardik Pandya', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/37.png' },
+                                    { name: 'Ishan Kishan', role: '(Wk)', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/164.png' },
+                                    { name: 'Heinrich Klaasen', runs: 65, balls: 30, fours: 7, sixes: 4, sr: '216.67', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/202.png' },
+                                    { name: 'Nitish Kumar Reddy', runs: 21, balls: 17, fours: 3, sixes: 0, sr: '123.53', status: 'c Suryakumar Yadav b Trent Boult', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1944.png' },
+                                    { name: 'Salil Arora', runs: 30, balls: 10, fours: 2, sixes: 3, sr: '300.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4556.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Trent Boult', overs: '4.0', m: '0', runs: '41', wickets: '1', econ: '10.25', img: 'Players/Trent Boult.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '54', wickets: '0', econ: '13.50', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Will Jacks', overs: '1.0', m: '0', runs: '19', wickets: '0', econ: '19.00', img: 'Players/Will Jacks.webp' },
+                                    { name: 'Allah Ghazanfar', overs: '4.0', m: '0', runs: '51', wickets: '2', econ: '12.75', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Ashwani Kumar', overs: '2.0', m: '0', runs: '41', wickets: '0', econ: '20.50', img: 'Players/Ashwani Kumar.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '3.4', m: '0', runs: '39', wickets: '1', econ: '10.64', img: 'Players/Hardik pandya.webp' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+                    header: { title: 'IPL 2026 - 2 May', teams: [{ name: 'MI', score: '159/7 (20)' }, { name: 'CSK', score: '160/2 (18.1)' }], result: 'CSK won by 8 wickets (11 balls left)', t20: 'T20 44 of 74' },
+                    toss: { winner: 'MI', decision: 'bat' }, venue: 'MA Chidambaram Stadium, Chennai',
+                    summaryData: {
+                        playerOfMatch: { name: 'Ruturaj Gaikwad', team: 'CSK', stats: '67* (48)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/102.png' },
+                        inningsBlocks: [
+                            {
+                                team: 'MI', score: '159/7 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Naman Dhir', displayStats: '57 (37)', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Ryan Rickelton', displayStats: '37 (24)', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Suryakumar Yadav', displayStats: '21 (12)', img: 'Players/Suryakumar Yadav.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Anshul Kamboj', displayStats: '3/32 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3106.png' },
+                                    { name: 'Noor Ahmad', displayStats: '2/26 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/975.png' },
+                                    { name: 'Jamie Overton', displayStats: '1/23 (4)', img: 'https://gallery.chennaisuperkings.com/PROD/TEAM/Team25playerImgNoBg_1773208844367.png' }
+                                ]
+                            },
+                            {
+                                team: 'CSK', score: '160/2 (18.1)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/ZhwJQKYBvA4h3mR2IlyN6g_96x96.png',
+                                batters: [
+                                    { name: 'Ruturaj Gaikwad', displayStats: '67* (48)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/102.png' },
+                                    { name: 'Kartik Sharma', displayStats: '54* (40)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4540.png' },
+                                    { name: 'Urvil Patel', displayStats: '24 (12)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1486.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Jasprit Bumrah', displayStats: '1/20 (3)', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Allah Ghazanfar', displayStats: '1/40 (4)', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Hardik Pandya', displayStats: '0/17 (2)', img: 'Players/Hardik pandya.webp' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'MI', extras: '5 (W 1, B 2, LB 2)', total: '159 (7 wkts, 20 ov)',
+                                yetToBat: 'Jasprit Bumrah • Allah Ghazanfar • Raghu Sharma (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                                fow: '1/1 (W. Jacks, 1.2 ov) • 59/2 (R. Rickelton, 6.4 ov) • 99/3 (S. Yadav, 10.4 ov) • 109/4 (T. Varma, 12.5 ov) • 134/5 (N. Dhir, 16.5 ov) • 139/6 (R. Minz, 17.2 ov) • 151/7 (H. Pandya, 19.3 ov)',
+                                batters: [
+                                    { name: 'Will Jacks', runs: 1, balls: 5, fours: 0, sixes: 0, sr: '20.00', status: 'c Ramakrishna Ghosh b Anshul Kamboj', img: 'Players/Will Jacks.webp' },
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 37, balls: 24, fours: 0, sixes: 5, sr: '154.17', status: 'c Urvil Patel b Noor Ahmad', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Naman Dhir', runs: 57, balls: 37, fours: 4, sixes: 3, sr: '154.05', status: 'c sub b Jamie Overton', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Suryakumar Yadav', runs: 21, balls: 12, fours: 3, sixes: 1, sr: '175.00', status: 'c Dewald Brevis b Ramakrishna Ghosh', img: 'Players/Suryakumar Yadav.webp' },
+                                    { name: 'Tilak Varma', runs: 5, balls: 8, fours: 0, sixes: 0, sr: '62.50', status: 'c Ruturaj Gaikwad b Noor Ahmad', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', runs: 18, balls: 23, fours: 2, sixes: 0, sr: '78.26', status: 'c Dewald Brevis b Anshul Kamboj', img: 'Players/Hardik pandya.webp' },
+                                    { name: 'Robin Minz', icon: 'out', runs: 5, balls: 3, fours: 1, sixes: 0, sr: '166.67', status: 'b Anshul Kamboj', img: 'Players/Robin Minz.webp' },
+                                    { name: 'Krish Bhagat', runs: 3, balls: 6, fours: 0, sixes: 0, sr: '50.00', status: 'not out', img: 'Players/Krish Bhagat.webp' },
+                                    { name: 'Trent Boult', runs: 7, balls: 2, fours: 0, sixes: 1, sr: '350.00', status: 'not out', img: 'Players/Trent Boult.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Mukesh Choudhary', icon: 'out', overs: '3.0', m: '0', runs: '25', wickets: '0', econ: '8.33', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/970.png' },
+                                    { name: 'Anshul Kamboj', overs: '4.0', m: '0', runs: '32', wickets: '3', econ: '8.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3106.png' },
+                                    { name: 'Prashant Veer', overs: '2.0', m: '0', runs: '25', wickets: '0', econ: '12.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4541.png' },
+                                    { name: 'Noor Ahmad', overs: '4.0', m: '0', runs: '26', wickets: '2', econ: '6.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/975.png' },
+                                    { name: 'Ramakrishna Ghosh', overs: '3.0', m: '0', runs: '24', wickets: '1', econ: '8.00', img: 'https://gallery.chennaisuperkings.com/PROD/TEAM/Team41playerImgNoBg_1773209044035.png' },
+                                    { name: 'Jamie Overton', overs: '4.0', m: '0', runs: '23', wickets: '1', econ: '5.75', img: 'https://gallery.chennaisuperkings.com/PROD/TEAM/Team25playerImgNoBg_1773208844367.png' }
+                                ]
+                            },
+                            {
+                                team: 'CSK', extras: '4 (W 4)', total: '160 (2 wkts, 18.1 ov)',
+                                yetToBat: 'Dewald Brevis • Shivam Dube • Jamie Overton • Ramakrishna Ghosh • Prashant Veer • Noor Ahmad • Anshul Kamboj • Mukesh Choudhary <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                                fow: '13/1 (S. Samson, 1.6 ov) • 62/2 (U. Patel, 5.4 ov)',
+                                batters: [
+                                    { name: 'Sanju Samson', role: '(Wk)', runs: 11, balls: 9, fours: 2, sixes: 0, sr: '122.22', status: 'c Ryan Rickelton b Jasprit Bumrah', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/190.png' },
+                                    { name: 'Ruturaj Gaikwad', role: '(C)', runs: 67, balls: 48, fours: 5, sixes: 2, sr: '139.58', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/102.png' },
+                                    { name: 'Urvil Patel', runs: 24, balls: 12, fours: 2, sixes: 2, sr: '200.00', status: 'b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1486.png' },
+                                    { name: 'Kartik Sharma', role: '(IP)', icon: 'in', runs: 54, balls: 40, fours: 4, sixes: 3, sr: '135.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4540.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Trent Boult', overs: '3.1', m: '0', runs: '37', wickets: '0', econ: '11.68', img: 'Players/Trent Boult.webp' },
+                                    { name: 'Jasprit Bumrah', overs: '3.0', m: '0', runs: '20', wickets: '1', econ: '6.67', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Krish Bhagat', overs: '2.0', m: '0', runs: '22', wickets: '0', econ: '11.00', img: 'Players/Krish Bhagat.webp' },
+                                    { name: 'Allah Ghazanfar', overs: '4.0', m: '0', runs: '40', wickets: '1', econ: '10.00', img: 'Players/Am Ghazanfar.webp' },
+                                    { name: 'Raghu Sharma', role: '(IP)', icon: 'in', overs: '4.0', m: '0', runs: '24', wickets: '0', econ: '6.00', img: 'Players/Raghu Sharma.webp' },
+                                    { name: 'Hardik Pandya', role: '(C)', overs: '2.0', m: '0', runs: '17', wickets: '0', econ: '8.50', img: 'Players/Hardik pandya.webp' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'win',
+                    header: { title: 'IPL 2026 - 4 May', teams: [{ name: 'LSG', score: '228/5 (20)' }, { name: 'MI', score: '229/4 (18.4)' }], result: 'MI won by 6 wickets (8 balls left)', t20: 'T20 47 of 74' },
+                    toss: { winner: 'MI', decision: 'bowl' }, 
+                    venue: 'Wankhede Stadium, Mumbai',
+                    summaryData: {
+                        playerOfMatch: { name: 'Ryan Rickelton', team: 'MI', stats: '83 (32)', img: 'Players/Ryan Rickelton.webp' },
+                        inningsBlocks: [
+                            {
+                                team: 'LSG', score: '228/5 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/OqrL0ztLy13FBpvuF6GCBQ_96x96.png',
+                                batters: [
+                                    { name: 'Nicholas Pooran', displayStats: '63 (21)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/136.png' },
+                                    { name: 'Mitchell Marsh', displayStats: '44 (25)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/40.png' },
+                                    { name: 'Himmat Singh', displayStats: '40* (31)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/203.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Corbin Bosch', displayStats: '2/20 (2)', img: 'Players/Corbin Bosch.webp' },
+                                    { name: 'Will Jacks', displayStats: '1/34 (2)', img: 'Players/Will Jacks.webp' },
+                                    { name: 'Raghu Sharma', displayStats: '1/36 (4)', img: 'Players/Raghu Sharma.webp' }
+                                ]
+                            },
+                        {
+                            team: 'MI', score: '229/4 (18.4)', logo: 'Mi_indain_logo-removebg-preview.png',
+                            batters: [
+                                { name: 'Rohit Sharma', displayStats: '84 (44)', img: 'Players/Rohit Sharma.webp' },
+                                { name: 'Ryan Rickelton', displayStats: '83 (32)', img: 'Players/Ryan Rickelton.webp' }, 
+                                { name: 'Naman Dhir', displayStats: '23* (12)', img: 'Players/Naman dhir.webp' }
+                            ],
+                            bowlers: [
+                                { name: 'M Siddharth', displayStats: '2/47 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/532.png' },
+                                { name: 'Mohsin Khan', displayStats: '1/47 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/541.png' },
+                                { name: 'Mohammed Shami', displayStats: '1/53 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/47.png' }
+                            ]
+                        }
+                    ]
+                },
+                scoreboardData: {
+                    innings: [
+                        {
+                            team: 'LSG', extras: '11 (NB 4, W 7)', total: '228 (5 wkts, 20 ov)',
+                            yetToBat: 'Mohammed Shami • Mohsin Khan • Avesh Khan • Prince Yadav • M Siddharth (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                            fow: '29/1 (J. Inglis, 2.3 ov) • 123/2 (N. Pooran, 8.1 ov) • 125/3 (M. Marsh, 8.5 ov) • 148/4 (R. Pant, 10.4 ov) • 160/5 (A. Raghuwanshi, 12.1 ov)',
+                            batters: [
+                                { name: 'Mitchell Marsh', runs: 44, balls: 25, fours: 4, sixes: 3, sr: '176.00', status: 'c Naman Dhir b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/40.png' },
+                                { name: 'Josh Inglis', runs: 13, balls: 5, fours: 3, sixes: 0, sr: '280.00', status: 'c Suryakumar Yadav b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/647.png' },
+                                { name: 'Nicholas Pooran', runs: 63, balls: 21, fours: 1, sixes: 8, sr: '300.00', status: 'c Ryan Rickelton b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/136.png' },
+                                { name: 'Rishabh Pant', role: '(C)(Wk)', runs: 15, balls: 10, fours: 1, sixes: 1, sr: '150.00', status: 'c Ryan Rickelton b Will Jacks', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/18.png' },
+                                { name: 'Aiden Markram', runs: 31, balls: 25, fours: 1, sixes: 1, sr: '124.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/287.png' },
+                                { name: 'Akshat Raghuwanshi', runs: 11, balls: 7, fours: 0, sixes: 1, sr: '157.14', status: 'c & b Raghu Sharma', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1487.png' },
+                                { name: 'Himmat Singh', runs: 40, balls: 31, fours: 2, sixes: 2, sr: '129.03', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/203.png' }
+                            ],
+                            bowlers: [
+                                { name: 'Deepak Chahar', overs: '4.0', m: '0', runs: '43', wickets: '0', econ: '10.75', img: 'Players/Deepak Chahar.webp' },
+                                { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '45', wickets: '0', econ: '11.25', img: 'Players/Jasprit Bumrah.webp' },
+                                { name: 'Allah Ghazanfar', overs: '4.0', m: '0', runs: '50', wickets: '1', econ: '12.50', img: 'Players/Am Ghazanfar.webp' },
+                                { name: 'Will Jacks', overs: '2.0', m: '0', runs: '34', wickets: '1', econ: '17.00', img: 'Players/Will Jacks.webp' },
+                                { name: 'Corbin Bosch', overs: '2.0', m: '0', runs: '20', wickets: '2', econ: '10.00', img: 'Players/Corbin Bosch.webp' },
+                                { name: 'Raghu Sharma', overs: '4.0', m: '0', runs: '36', wickets: '1', econ: '9.00', img: 'Players/Raghu Sharma.webp' }
+                            ]
+                        },
+                        {
+                            team: 'MI', extras: '6 (W 4, LB 2)', total: '229 (4 wkts, 18.4 ov)',
+                            yetToBat: 'Raj Bawa • Corbin Bosch • Deepak Chahar • Jasprit Bumrah • Allah Ghazanfar • Raghu Sharma <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                            fow: '143/1 (R. Rickelton, 10.5 ov) • 177/2 (R. Sharma, 13.6 ov) • 189/3 (T. Varma, 15.3 ov) • 213/4 (S. Yadav, 17.4 ov)',
+                            batters: [
+                                { name: 'Ryan Rickelton', role: '(Wk)', runs: 83, balls: 32, fours: 6, sixes: 8, sr: '259.38', status: 'c Josh Inglis b Mohsin Khan', img: 'Players/Ryan Rickelton.webp' },
+                                { name: 'Rohit Sharma', role: '(IP)', icon: 'in', runs: 84, balls: 44, fours: 6, sixes: 7, sr: '190.91', status: 'c Mohammed Shami b M Siddharth', img: 'Players/Rohit Sharma.webp' },
+                                { name: 'Tilak Varma', runs: 11, balls: 13, fours: 0, sixes: 0, sr: '84.62', status: 'c Aiden Markram b M Siddharth', img: 'Players/Tilak Varma.webp' },
+                                { name: 'Suryakumar Yadav', role: '(C)', runs: 12, balls: 7, fours: 2, sixes: 0, sr: '171.43', status: 'c Nicholas Pooran b Mohammed Shami', img: 'Players/Suryakumar Yadav.webp' },
+                                { name: 'Naman Dhir', runs: 23, balls: 12, fours: 3, sixes: 1, sr: '191.67', status: 'not out', img: 'Players/Naman Dhir.webp' },
+                                { name: 'Will Jacks', runs: 10, balls: 4, fours: 0, sixes: 1, sr: '250.00', status: 'not out', img: 'Players/Will Jacks.webp' }
+                            ],
+                            bowlers: [
+                                { name: 'Mohammed Shami', overs: '4.0', m: '0', runs: '53', wickets: '1', econ: '13.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/47.png' },
+                                { name: 'Mohsin Khan', overs: '4.0', m: '0', runs: '47', wickets: '1', econ: '11.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/541.png' },
+                                { name: 'Prince Yadav', overs: '3.0', m: '0', runs: '24', wickets: '0', econ: '8.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1225.png' },
+                                { name: 'Avesh Khan', overs: '3.4', m: '0', runs: '58', wickets: '0', econ: '15.27', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/109.png' },
+                                { name: 'M Siddharth', role: '(IP)', icon: 'in', overs: '4.0', m: '0', runs: '47', wickets: '2', econ: '11.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/532.png' }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                resultType: 'loss',
+                header: { title: 'IPL 2026 - 10 May', teams: [{ name: 'MI', score: '166/7 (20)' }, { name: 'RCB', score: '167/8 (20)' }], result: 'RCB won by 2 wickets (0 balls left)', t20: 'T20 54 of 74'},
+                toss: { winner: 'RCB', decision: 'bowl' },
+                venue: 'Shaheed Veer Narayan Singh International Cricket Stadium, Raipur',
+                summaryData: {
+                    playerOfMatch: { name: 'Bhuvneshwar Kumar', team: 'RCB', stats: '4/23 (4) & 7* (2)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/15.png' },
+                    inningsBlocks: [
+                        {
+                            team: 'MI', score: '166/7 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                            batters: [
+                                { name: 'Tilak Varma', displayStats: '57 (42)', img: 'Players/Tilak Varma.webp' },
+                                { name: 'Naman Dhir', displayStats: '47 (32)', img: 'Players/Naman dhir.webp' },
+                                { name: 'Rohit Sharma', displayStats: '22 (10)', img: 'Players/Rohit Sharma.webp' }
+                            ],
+                            bowlers: [
+                                { name: 'Bhuvneshwar Kumar', displayStats: '4/23 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/15.png' },
+                                { name: 'Romario Shepherd', displayStats: '1/18 (3)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/371.png' },
+                                { name: 'Josh Hazlewood', displayStats: '1/33 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/36.png' }
+                            ]
+                        },
+                        {
+                            team: 'RCB', score: '167/8 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/Sy6_1C_Yt867G_Q96x96.png',
+                            batters: [
+                                { name: 'Krunal Pandya', displayStats: '73 (46)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/17.png' },
+                                { name: 'Jacob Bethell', displayStats: '27 (27)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/869.png' },
+                                { name: 'Jitesh Sharma', displayStats: '18 (12)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1000.png' }
+                            ],
+                             bowlers: [
+                                { name: 'Corbin Bosch', displayStats: '4/26 (4)', img: 'Players/Corbin Bosch.webp' },
+                                { name: 'Deepak Chahar', displayStats: '2/33 (4)', img: 'Players/Deepak Chahar.webp' },
+                                { name: 'Allah Ghazanfar', displayStats: '1/33 (3)', img: 'Players/Am Ghazanfar.webp' }
+                            ]
+                        }
+                    ]
+                },
+                scoreboardData: {
+                    innings: [
+                        {
+                            team: 'MI',
+                            extras: '6 (W 3, LB 3)',
+                            total: '166 (7 wkts, 20 ov)',
+                            yetToBat: 'Jasprit Bumrah • Allah Ghazanfar • Raghu Sharma (IP) <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                            fow: '4/1 (R. Rickelton, 0.8 ov) • 28/2 (H. Sharma, 2.5 ov) • 28/3 (S. Yadav, 2.8 ov) • 110/4 (N. Dhir, 12.3 ov) • 132/5 (W. Jacks, 15.2 ov) • 155/6 (T. Varma, 17.6 ov) • 161/7 (R. Bawa, 18.6 ov)',
+                            batters: [
+                                { name: 'Ryan Rickelton', role: '(Wk)', runs: 2, balls: 4, fours: 0, sixes: 0, sr: '50.00', status: 'c Rajat Patidar b Bhuvneshwar Kumar', img: 'Players/Ryan Rickelton.webp' },
+                                { name: 'Rohit Sharma', role: '→', runs: 22, balls: 10, fours: 2, sixes: 2, sr: '220.00', status: 'c Jitesh Sharma b Bhuvneshwar Kumar', img: 'Players/Rohit Sharma.webp' },
+                                { name: 'Naman Dhir', runs: 47, balls: 32, fours: 5, sixes: 2, sr: '146.88', status: 'b Rasikh Salam', img: 'Players/Naman dhir.webp' },
+                                { name: 'Suryakumar Yadav', role: '(C)', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Virat Kohli b Bhuvneshwar Kumar', img: 'Players/Suryakumar Yadav.webp' },
+                                { name: 'Tilak Varma', runs: 57, balls: 42, fours: 3, sixes: 2, sr: '135.71', status: 'b Bhuvneshwar Kumar', img: 'Players/Tilak Varma.webp' },
+                                { name: 'Will Jacks', runs: 10, balls: 10, fours: 1, sixes: 0, sr: '100.00', status: 'c Jacob Bethell b Romario Shepherd', img: 'Players/Will Jacks.webp' },
+                                { name: 'Raj Bawa', runs: 16, balls: 14, fours: 1, sixes: 0, sr: '114.29', status: 'c Rajat Patidar b Josh Hazlewood', img: 'Players/Raj Angad Bawa.webp' },
+                                { name: 'Corbin Bosch', runs: 5, balls: 5, fours: 0, sixes: 0, sr: '100.00', status: 'not out', img: 'Players/Corbin Bosch.webp' },                 
+                                { name: 'Deepak Chahar', runs: 1, balls: 2, fours: 0, sixes: 0, sr: '50.00', status: 'not out', img: 'Players/Deepak Chahar.webp' }
+                            ],        
+                            bowlers: [                 
+                            { name: 'Bhuvneshwar Kumar', overs: '4.0', m: '0', runs: '23', wickets: '4', econ: '5.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/15.png' },          
+                            { name: 'Josh Hazlewood', overs: '4.0', m: '0', runs: '33', wickets: '1', econ: '8.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/36.png' },                 
+                            { name: 'Rasikh Salam', overs: '4.0', m: '0', runs: '42', wickets: '1', econ: '10.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/172.png' },                 
+                            { name: 'Romario Shepherd', overs: '3.0', m: '0', runs: '18', wickets: '1', econ: '6.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/371.png' },
+                            { name: 'Krunal Pandya', overs: '3.0', m: '0', runs: '26', wickets: '0', econ: '8.67', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/17.png' },
+                            { name: 'Suyash Sharma', role: '→', overs: '2.0', m: '0', runs: '21', wickets: '0', econ: '10.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1932.png' }
+                        ]
+                    },  
+                    {           
+                        team: 'RCB',          
+                        extras: '15 (NB 1, W 11, LB 3)',             
+                        total: '167 (8 wkts, 20 ov)',            
+                        yetToBat: 'Josh Hazlewood • Suyash Sharma →',          
+                        fow: '10/1 (V. Kohli, 0.4 ov) • 24/2 (D. Padikkal, 2.8 ov) • 39/3 (H. Patidar, 5.1 ov) • 94/4 (J. Bethell, 12.1 ov) • 131/5 (J. Sharma, 15.5 ov) • 131/6 (T. David, 15.8 ov) • 149/7 (K. Pandya, 17.8 ov) • 157/8 (R. Shepherd, 19.3 ov)',            
+                        batters: [                
+                        { name: 'Jacob Bethell', runs: 27, balls: 27, fours: 2, sixes: 0, sr: '100.00', status: 'c Tilak Varma b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/869.png' },                    
+                        { name: 'Virat Kohli', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Raj Bawa b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2.png' },
+                        { name: 'Devdutt Padikkal', role: '(IP) ⇗', runs: 12, balls: 11, fours: 1, sixes: 1, sr: '109.09', status: 'c Ryan Rickelton b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/200.png' },
+                        { name: 'Rajat Patidar', role: '(C)', runs: 8, balls: 8, fours: 1, sixes: 0, sr: '100.00', status: 'c Ryan Rickelton b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/597.png' },
+                        { name: 'Krunal Pandya', runs: 73, balls: 46, fours: 4, sixes: 5, sr: '158.70', status: 'c Tilak Varma b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/17.png' },
+                        { name: 'Jitesh Sharma', role: '(Wk)', runs: 18, balls: 12, fours: 1, sixes: 2, sr: '150.00', status: 'c Naman Dhir b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1000.png' },
+                        { name: 'Tim David', runs: 0, balls: 1, fours: 0, sixes: 0, sr: '0.00', status: 'c Ryan Rickelton b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/636.png' },
+                        { name: 'Romario Shepherd', runs: 4, balls: 11, fours: 0, sixes: 0, sr: '36.36', status: 'c Tilak Varma b Raj Bawa', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/371.png' },
+                        { name: 'Rasikh Salam', runs: 3, balls: 2, fours: 0, sixes: 0, sr: '150.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/172.png' },
+                        { name: 'Bhuvneshwar Kumar', runs: 7, balls: 2, fours: 0, sixes: 1, sr: '350.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/15.png' }   
+                    ],
+                    bowlers: [
+                        { name: 'Deepak Chahar', overs: '4.0', m: '0', runs: '33', wickets: '2', econ: '8.25', img: 'Players/Deepak Chahar.webp' }, 
+                        { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '20', wickets: '0', econ: '5.00', img: 'Players/Jasprit Bumrah.webp' },                    
+                        { name: 'Corbin Bosch', overs: '4.0', m: '1', runs: '28', wickets: '4', econ: '6.50', img: 'Players/Corbin Bosch.webp' },
+                        { name: 'Will Jacks', overs: '2.0', m: '0', runs: '13', wickets: '0', econ: '6.50', img: 'Players/Will Jacks.webp' },  
+                        { name: 'Allah Ghazanfar', overs: '3.0', m: '0', runs: '33', wickets: '1', econ: '11.00', img: 'Players/Am Ghazanfar.webp' },
+                        { name: 'Raj Bawa', overs: '3.0', m: '0', runs: '39', wickets: '1', econ: '13.00', img: 'Players/Raj Bawa.webp' }
+                    ]            
+                }
+            ]
+        }
+    },
+            {
+                    resultType: 'win',
+                    header: { title: 'IPL 2026 - 14 May', teams: [{ name: 'PBKS', score: '200/8 (20)' }, { name: 'MI', score: '205/4 (19.5)' }], result: 'MI won by 6 wickets (1 ball left)', t20: 'T20 58 of 74'},
+                    toss: { winner: 'MI', decision: 'bowl' }, venue: 'HPCA Stadium, Chelian',
+                    summaryData: {
+                        playerOfMatch: { name: 'Tilak Varma', team: 'MI', stats: '75* (33)', img: 'Players/Tilak Varma.webp' },
+                        inningsBlocks: [
+                            {
+                                team: 'PBKS', score: '200/8 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/XUAb4iA3XozYbH_cXQCryQ_48x48.png',
+                                batters: [
+                                    { name: 'Prabhsimran Singh', displayStats: '57 (32)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/137.png' },
+                                    { name: 'Azmatullah Omarzai', displayStats: '38 (17)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1354.png' },
+                                    { name: 'Priyansh Arya', displayStats: '22 (17)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3571.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Shardul Thakur', displayStats: '4/39 (4)', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Deepak Chahar', displayStats: '2/36 (4)', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Raj Bawa', displayStats: '1/11 (1)', img: 'Players/Raj Angad Bawa.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', score: '205/4 (19.5)', logo: 'Mi_indain_logo-removebg-preview.png',
+                                batters: [
+                                    { name: 'Tilak Varma', displayStats: '75* (33)', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Ryan Rickelton', displayStats: '48 (23)', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Will Jacks', displayStats: '25* (10)', img: 'Players/Will Jacks.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Azmatullah Omarzai', displayStats: '2/36 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1354.png' },
+                                    { name: 'Yuzvendra Chahal', displayStats: '1/32 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/10.png' },
+                                    { name: 'Marco Jansen', displayStats: '1/55 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/586.png' }
+                                ]
+                            }
+                        ]
+                    },
+                    scoreboardData: {
+                        innings: [
+                            {
+                                team: 'PBKS', extras: '13 (W 7, B 5, LB 1)', total: '200 (8 wkts, 20 ov)',
+                                yetToBat: 'Arshdeep Singh • Yuzvendra Chahal',
+                                fow: '50/1 (P. Arya, 5.3 ov) • 107/2 (P. Singh, 11.2 ov) • 111/3 (S. Iyer, 11.4 ov) • 111/4 (C. Connolly, 12.3 ov) • 123/5 (S. Shedge, 13.2 ov) • 135/6 (S. Singh, 14.4 ov) • 140/7 (M. Jansen, 16.2 ov) • 188/8 (A. Omarzai, 17.8 ov)',
+                                batters: [
+                                    { name: 'Priyansh Arya', runs: 22, balls: 17, fours: 4, sixes: 0, sr: '129.41', status: 'b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3571.png' },
+                                    { name: 'Prabhsimran Singh', role: '→', runs: 57, balls: 32, fours: 8, sixes: 4, sr: '178.13', status: 'c Corbin Bosch b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/137.png' },
+                                    { name: 'Cooper Connolly', runs: 21, balls: 22, fours: 2, sixes: 1, sr: '95.45', status: 'b Raj Bawa', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/848.png' },
+                                    { name: 'Shreyas Iyer', role: '(C)', runs: 4, balls: 2, fours: 1, sixes: 0, sr: '200.00', status: 'b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/12.png' },
+                                    { name: 'Suryansh Shedge', runs: 8, balls: 5, fours: 0, sixes: 1, sr: '160.00', status: 'c Raj Bawa b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2146.png' },
+                                    { name: 'Shashank Singh', runs: 2, balls: 3, fours: 0, sixes: 0, sr: '66.67', status: 'lbe b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/191.png' },
+                                    { name: 'Azmatullah Omarzai', runs: 38, balls: 17, fours: 2, sixes: 4, sr: '223.53', status: 'c Will Jacks b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1354.png' },
+                                    { name: 'Marco Jansen', runs: 2, balls: 7, fours: 0, sixes: 0, sr: '28.57', status: 'b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/586.png' },
+                                    { name: 'Vishnu Vinod', role: '(Wk)(IP)', icon: 'in', runs: 15, balls: 8, fours: 1, sixes: 1, sr: '187.50', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/581.png' },
+                                    { name: 'Xavier Bartlett', runs: 18, balls: 7, fours: 2, sixes: 1, sr: '257.14', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3572.png' }
+                                ],
+                                bowlers: [
+                                    { name: 'Deepak Chahar', overs: '4.0', m: '0', runs: '38', wickets: '2', econ: '9.00', img: 'Players/Deepak Chahar.webp' },
+                                    { name: 'Jasprit Bumrah', role: '(C)', overs: '4.0', m: '0', runs: '35', wickets: '0', econ: '8.75', img: 'Players/Jasprit Bumrah.webp' },
+                                    { name: 'Shardul Thakur', overs: '4.0', m: '0', runs: '39', wickets: '4', econ: '9.75', img: 'Players/Shardul Thakur.webp' },
+                                    { name: 'Corbin Bosch', overs: '4.0', m: '0', runs: '42', wickets: '1', econ: '10.50', img: 'Players/Corbin Bosch.webp' },
+                                    { name: 'Raghu Sharma', role: '→', overs: '2.0', m: '0', runs: '22', wickets: '0', econ: '11.00', img: 'Players/Raghu Sharma.webp' },
+                                    { name: 'Will Jacks', overs: '1.0', m: '0', runs: '9', wickets: '0', econ: '9.00', img: 'Players/Will Jacks.webp' },
+                                    { name: 'Raj Bawa', overs: '1.0', m: '0', runs: '11', wickets: '1', econ: '11.00', img: 'Players/Raj Angad Bawa.webp' }
+                                ]
+                            },
+                            {
+                                team: 'MI', extras: '3 (W 3)', total: '205 (4 wkts, 19.5 ov)',
+                                yetToBat: 'Raj Bawa • Corbin Bosch • Deepak Chahar • Shardul Thakur • Jasprit Bumrah (C) • Raghu Sharma →',
+                                fow: '61/1 (R. Rickelton, 6.3 ov) • 81/2 (N. Dhir, 8.5 ov) • 88/3 (R. Sharma, 9.3 ov) • 149/4 (S. Rutherford, 16.3 ov)',
+                                batters: [
+                                    { name: 'Rohit Sharma', role: '(IP)', icon: 'in', runs: 25, balls: 26, fours: 0, sixes: 2, sr: '96.15', status: 'b Yuzvendra Chahal', img: 'Players/Rohit Sharma.webp' },
+                                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 48, balls: 23, fours: 4, sixes: 4, sr: '208.70', status: 'c Priyansh Arya b Azmatullah Omarzai', img: 'Players/Ryan Rickelton.webp' },
+                                    { name: 'Naman Dhir', runs: 9, balls: 6, fours: 0, sixes: 1, sr: '150.00', status: 'c Arshdeep Singh b Marco Jansen', img: 'Players/Naman dhir.webp' },
+                                    { name: 'Tilak Varma', runs: 75, balls: 33, fours: 6, sixes: 6, sr: '227.27', status: 'not out', img: 'Players/Tilak Varma.webp' },
+                                    { name: 'Sherfane Rutherford', runs: 20, balls: 21, fours: 1, sixes: 1, sr: '95.24', status: 'c Xavier Bartlett b Azmatullah Omarzai', img: 'Players/Sherfane Rutherford.webp' },
+                                    { name: 'Will Jacks', runs: 25, balls: 10, fours: 2, sixes: 2, sr: '250.00', status: 'not out', img: 'Players/Will Jacks.webp' }
+                                ],
+                                bowlers: [
+                                    { name: 'Arshdeep Singh', overs: '4.0', m: '0', runs: '29', wickets: '0', econ: '7.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/125.png' },
+                                    { name: 'Azmatullah Omarzai', overs: '4.0', m: '0', runs: '38', wickets: '2', econ: '9.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1354.png' },
+                                    { name: 'Marco Jansen', overs: '4.0', m: '0', runs: '55', wickets: '1', econ: '13.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/586.png' },
+                                    { name: 'Xavier Bartlett', overs: '3.5', m: '0', runs: '53', wickets: '0', econ: '13.83', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3572.png' },
+                                    { name: 'Yuzvendra Chahal', overs: '4.0', m: '0', runs: '32', wickets: '1', econ: '8.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/10.png' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    resultType: 'loss',
+
+                    header: { title: 'IPL 2026 - 20 May',teams: [{ name: 'MI', score: '147/8 (20)' }, { name: 'KKR', score: '148/6 (18.5)' }], result: 'KKR won by 4 wickets (7 balls left)', t20: 'T20 65 of 74' },
+    
+                    toss: { winner: 'KKR', decision: 'bowl' }, 
+   
+                    venue: 'Eden Gardens, Kolkata',
+                    summaryData: {
+                        playerOfMatch: { name: 'Manish Pandey', team: 'KKR', stats: '45 (33)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/16.png' },
+                        inningsBlocks: [      
+                        {        
+                            team: 'MI', score: '147/8 (20)', logo: 'Mi_indain_logo-removebg-preview.png',             
+                            batters: [
+                                { name: 'Corbin Bosch', displayStats: '32* (18)', img: 'Players/Corbin Bosch.webp' },                                   
+                                { name: 'Hardik Pandya', displayStats: '26 (27)', img: 'Players/Hardik pandya.webp' },
+                                { name: 'Tilak Varma', displayStats: '20 (32)', img: 'Players/Tilak Varma.webp' }
+                        ], 
+                        bowlers: [
+                             { name: 'Cameron Green', displayStats: '2/23 (3)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/550.png' },
+                             { name: 'Saurabh Dubey', displayStats: '2/34 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1010.png' },
+                             { name: 'Kartik Tyagi', displayStats: '2/37 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/536.png' }
+                            ]
+                        },
+                        {
+                            team: 'KKR', score: '148/6 (18.5)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/bV4wF2dFs6IPc2BMtjgGZw_96x96.png',               
+                        batters: [
+                            { name: 'Manish Pandey', displayStats: '45 (33)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/16.png' },
+                            { name: 'Rovman Powell', displayStats: '40 (30)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/329.png' },                
+                            { name: 'Ajinkya Rahane', displayStats: '21 (17)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/44.png' }
+                    ],
+                        bowlers: [
+                            { name: 'Corbin Bosch', displayStats: '3/30 (3)', img: 'Players/Corbin Bosch.webp' },
+                            { name: 'Deepak Chahar', displayStats: '1/23 (3)', img: 'Players/Deepak Chahar.webp' },
+                            { name: 'Allah Ghazanfar', displayStats: '1/25 (4)', img: 'Players/Am Ghazanfar.webp' }
+                        ]
+                    }
+                ]
+            },
+            scoreboardData: {
+                innings: [
+                    {
+                        team: 'MI', extras: '9 (W 3, B 4, LB 2)', total: '147 (8 wkts, 20 ov)',              
+                        yetToBat: 'Jasprit Bumrah • Raghu Sharma • Allah Ghazanfar (IP) <span style="color:#188038;margin-left:4px;font-size:12px;">←</span>',
+                        fow: '6/1 (R. Rickelton, 2.3 ov) • 7/2 (N. Dhir, 2.6 ov) • 23/3 (R. Sharma, 3.5 ov) • 41/4 (S. Yadav, 5.3 ov) • 84/5 (T. Varma, 13.4 ov) • 95/6 (H. Pandya, 15.2 ov) • 105/7 (W. Jacks, 16.4 ov) • 147/8 (D. Chahar, 19.6 ov)',             
+                        batters: [
+                        { name: 'Ryan Rickelton', role: '(Wk)', runs: 6, balls: 7, fours: 1, sixes: 0, sr: '85.71', status: 'c Manish Pandey b Cameron Green', img: 'Players/Ryan Rickelton.webp' },         
+                        { name: 'Rohit Sharma', runs: 15, balls: 13, fours: 0, sixes: 2, sr: '115.38', status: 'c Cameron Green b Saurabh Dubey', img: 'Players/Rohit Sharma.webp', icon: 'out' },
+                        { name: 'Naman Dhir', runs: 0, balls: 3, fours: 0, sixes: 0, sr: '0.00', status: 'c Angkrish Raghuvanshi b Cameron Green', img: 'Players/Naman dhir.webp' },
+                        { name: 'Suryakumar Yadav', runs: 15, balls: 6, fours: 2, sixes: 1, sr: '250.00', status: 'b Saurabh Dubey', img: 'Players/Suryakumar Yadav.webp' },
+                        { name: 'Tilak Varma', runs: 20, balls: 32, fours: 0, sixes: 1, sr: '62.50', status: 'c Anukul Roy b Kartik Tyagi', img: 'Players/Tilak Varma.webp' },
+                        { name: 'Hardik Pandya', role: '(C)', runs: 26, balls: 27, fours: 2, sixes: 1, sr: '96.30', status: 'b Sunil Narine', img: 'Players/Hardik pandya.webp' },
+                        { name: 'Will Jacks', runs: 14, balls: 7, fours: 1, sixes: 1, sr: '200.00', status: 'run out (Rinku Singh)', img: 'Players/Will Jacks.webp' },
+                        { name: 'Corbin Bosch', runs: 32, balls: 18, fours: 3, sixes: 2, sr: '177.78', status: 'not out', img: 'Players/Corbin Bosch.webp' },
+                        { name: 'Deepak Chahar', runs: 10, balls: 7, fours: 2, sixes: 0, sr: '142.86', status: 'c Anukul Roy b Kartik Tyagi', img: 'Players/Deepak Chahar.webp' }
+               
+                    ],
+               
+                    bowlers: [
+                        { name: 'Anukul Roy', overs: '1.0', m: '0', runs: '6', wickets: '0', econ: '6.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/160.png' },
+                        { name: 'Saurabh Dubey', overs: '4.0', m: '0', runs: '34', wickets: '2', econ: '8.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1010.png' },
+                        { name: 'Cameron Green', overs: '3.0', m: '0', runs: '23', wickets: '2', econ: '7.67', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/550.png' },
+                        { name: 'Kartik Tyagi', overs: '4.0', m: '0', runs: '37', wickets: '2', econ: '9.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/536.png' },
+                        { name: 'Sunil Narine', overs: '4.0', m: '0', runs: '13', wickets: '1', econ: '3.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/156.png' },
+                        { name: 'Varun Chakaravarthy', overs: '4.0', m: '0', runs: '28', wickets: '0', econ: '7.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/140.png', icon: 'out' }
+                    ]
+                },
+                {
+                    team: 'KKR', extras: '6 (NB 1, W 4, LB 1)', total: '148 (6 wkts, 18.5 ov)',
+                    yetToBat: 'Sunil Narine • Kartik Tyagi • Saurabh Dubey • Angkrish Raghuvanshi (Wk) • Varun Chakaravarthy <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',        
+                    fow: '10/1 (F. Allen, 0.8 ov) • 48/2 (A. Rahane, 5.4 ov) • 54/3 (C. Green, 7.1 ov) • 118/4 (M. Pandey, 14.6 ov) • 124/5 (R. Powell, 15.2 ov) • 140/6 (T. S. Dahiya, 17.5 ov)',
+                    batters: [
+                        { name: 'Ajinkya Rahane', role: '(C)', runs: 21, balls: 17, fours: 4, sixes: 0, sr: '123.53', status: 'c Ryan Rickelton b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/44.png' },
+                        { name: 'Finn Allen', role: '(IP)', icon: 'in', runs: 8, balls: 5, fours: 2, sixes: 0, sr: '160.00', status: 'b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/595.png' },
+                        { name: 'Manish Pandey', runs: 45, balls: 33, fours: 6, sixes: 0, sr: '136.36', status: 'b Jasprit Bumrah', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/16.png' },
+                        { name: 'Cameron Green', runs: 4, balls: 8, fours: 0, sixes: 0, sr: '50.00', status: 'c Allah Ghazanfar b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/550.png' },
+                        { name: 'Rovman Powell', runs: 40, balls: 30, fours: 4, sixes: 2, sr: '133.33', status: 'c Corbin Bosch b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/329.png' },
+                        { name: 'Rinku Singh', runs: 9, balls: 5, fours: 2, sixes: 0, sr: '180.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/152.png' },
+                        { name: 'Tejasvi Singh Dahiya', runs: 11, balls: 12, fours: 2, sixes: 0, sr: '91.67', status: 'c Ryan Rickelton b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4281.png' },
+                        { name: 'Anukul Roy', runs: 4, balls: 4, fours: 0, sixes: 0, sr: '100.00', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/160.png' }
+                    ],
+                    bowlers: [
+                        { name: 'Deepak Chahar', overs: '3.0', m: '0', runs: '23', wickets: '1', econ: '7.67', img: 'Players/Deepak Chahar.webp' },
+                        { name: 'Jasprit Bumrah', overs: '4.0', m: '0', runs: '26', wickets: '1', econ: '6.50', img: 'Players/Jasprit Bumrah.webp' },
+                        { name: 'Corbin Bosch', overs: '3.0', m: '0', runs: '30', wickets: '3', econ: '10.00', img: 'Players/Corbin Bosch.webp' },
+                        { name: 'Allah Ghazanfar', role: '(IP)', icon: 'in', overs: '4.0', m: '0', runs: '25', wickets: '1', econ: '6.25', img: 'Players/Am Ghazanfar.webp' },
+                        { name: 'Hardik Pandya', role: '(C)', overs: '2.0', m: '0', runs: '13', wickets: '0', econ: '6.50', img: 'Players/Hardik pandya.webp' },
+                        { name: 'Raghu Sharma', overs: '2.0', m: '0', runs: '23', wickets: '0', econ: '11.50', img: 'Players/Raghu Sharma.webp' },
+                        { name: 'Will Jacks', overs: '0.5', m: '0', runs: '7', wickets: '0', econ: '8.40', img: 'Players/Will Jacks.webp' }
+                    ]
+                }
+            ]
+        }
+    },
+    {
+    resultType: 'loss',
+    header: { 
+        title: 'IPL 2026 - 24 May', 
+        teams: [{ name: 'RR', score: '205/8 (20)' }, { name: 'MI', score: '175/9 (20)' }], 
+        result: 'RR won by 30 runs', 
+        t20: 'T20 69 of 74' 
+    },
+    toss: { winner: 'MI', decision: 'bowl' }, 
+    venue: 'Wankhede Stadium, Mumbai',
+    summaryData: {
+        playerOfMatch: { 
+            name: 'Jofra Archer', 
+            team: 'RR', 
+            stats: '3/17 (4) & 32 (15)', 
+            img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/181.png' 
+        },
+        inningsBlocks: [
+            {
+                team: 'RR', score: '205/8 (20)', logo: 'https://ssl.gstatic.com/onebox/media/sports/logos/optimized/GqIU6xhQAnCpy_Cbr2LZRA_96x96.png',
+                batters: [
+                    { name: 'Dhruv Jurel', displayStats: '38 (26)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1004.png' },
+                    { name: 'Jofra Archer', displayStats: '32 (15)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/181.png' },
+                    { name: 'Dasun Shanaka', displayStats: '29 (15)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/375.png' }
+                ],
+                bowlers: [
+                    { name: 'Shardul Thakur', displayStats: '2/41 (4)', img: 'Players/Shardul Thakur.webp' },
+                    { name: 'Deepak Chahar', displayStats: '2/43 (4)', img: 'Players/Deepak Chahar.webp' },
+                    { name: 'Will Jacks', displayStats: '1/12 (2)', img: 'Players/Will Jacks.webp' }
+                ]
+            },
+            {
+                team: 'MI', score: '175/9 (20)', logo: 'Mi_indain_logo-removebg-preview.png',
+                batters: [
+                    { name: 'Suryakumar Yadav', displayStats: '60 (42)', img: 'Players/Suryakumar Yadav.webp' },
+                    { name: 'Hardik Pandya', displayStats: '34 (15)', img: 'Players/Hardik pandya.webp' },
+                    { name: 'Will Jacks', displayStats: '33 (18)', img: 'Players/Will Jacks.webp' }
+                ],
+                bowlers: [
+                    { name: 'Jofra Archer', displayStats: '3/17 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/181.png' },
+                    { name: 'Brijesh Sharma', displayStats: '2/28 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4551.png' },
+                    { name: 'Nandre Burger', displayStats: '2/43 (4)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2806.png' }
+                ]
+            }
+        ]
+    },
+    scoreboardData: {
+        innings: [
+            {
+                team: 'RR', extras: '9 (NB 2, W 6, LB 1)', total: '205 (8 wkts, 20 ov)',
+                yetToBat: 'Yash Punja • Brijesh Sharma',
+                fow: '33/1 (Y. Jaiswal, 3.4 ov) • 33/2 (V. Sooryavanshi, 4.1 ov) • 54/3 (R. Parag, 5.6 ov) • 99/4 (D. Shanaka, 10.3 ov) • 119/5 (D. Jurel, 12.5 ov) • 139/6 (D. Ferreira, 15.3 ov) • 174/7 (S. Dubey, 17.4 ov) • 175/8 (J. Archer, 17.6 ov)',
+                batters: [
+                    { name: 'Yashasvi Jaiswal', runs: 27, balls: 17, fours: 1, sixes: 3, sr: '158.82', status: 'c Corbin Bosch b Will Jacks', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/533.png' },
+                    { name: 'Vaibhav Sooryavanshi', runs: 4, balls: 6, fours: 0, sixes: 0, sr: '66.67', status: 'c Naman Dhir b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3498.png' },
+                    { name: 'Dhruv Jurel', role: '(Wk)', runs: 38, balls: 26, fours: 3, sixes: 2, sr: '146.15', status: 'b Corbin Bosch', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/1004.png' },
+                    { name: 'Riyan Parag', role: '(C)', runs: 14, balls: 8, fours: 2, sixes: 1, sr: '175.00', status: 'c Tilak Varma b Allah Ghazanfar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/189.png' },
+                    { name: 'Dasun Shanaka', runs: 29, balls: 15, fours: 0, sixes: 3, sr: '193.33', status: 'run out (Shardul Thakur)', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/375.png' },
+                    { name: 'Donovan Ferreira', runs: 18, balls: 15, fours: 0, sixes: 2, sr: '120.00', status: 'c Corbin Bosch b Deepak Chahar', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2033.png' },
+                    { name: 'Jofra Archer', runs: 32, balls: 15, fours: 1, sixes: 3, sr: '213.33', status: 'c Tilak Varma b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/181.png' },
+                    { name: 'Shubham Dubey', icon: 'out', runs: 5, balls: 6, fours: 0, sixes: 0, sr: '83.33', status: 'c Naman Dhir b Shardul Thakur', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/3112.png' },
+                    { name: 'Ravindra Jadeja', role: '(IP)', icon: 'in', runs: 19, balls: 11, fours: 3, sixes: 0, sr: '172.73', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/9.png' },
+                    { name: 'Nandre Burger', runs: 10, balls: 3, fours: 0, sixes: 1, sr: '333.33', status: 'not out', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2806.png' }
+                ],
+                bowlers: [
+                    { name: 'Deepak Chahar', overs: '4.0', m: '0', runs: '43', wickets: '2', econ: '10.75', img: 'Players/Deepak Chahar.webp' },
+                    { name: 'Will Jacks', overs: '2.0', m: '0', runs: '12', wickets: '1', econ: '6.00', img: 'Players/Will Jacks.webp' },
+                    { name: 'Allah Ghazanfar', overs: '3.0', m: '0', runs: '45', wickets: '1', econ: '15.00', img: 'Players/Am Ghazanfar.webp' },
+                    { name: 'Raghu Sharma', icon: 'out', overs: '3.0', m: '0', runs: '25', wickets: '0', econ: '8.33', img: 'Players/Raghu Sharma.webp' },
+                    { name: 'Shardul Thakur', overs: '4.0', m: '0', runs: '41', wickets: '2', econ: '10.25', img: 'Players/Shardul Thakur.webp' },
+                    { name: 'Corbin Bosch', overs: '4.0', m: '0', runs: '38', wickets: '1', econ: '9.50', img: 'Players/Corbin Bosch.webp' }
+                ]
+            },
+            {
+                team: 'MI', extras: '5 (NB 1, W 4)', total: '175 (9 wkts, 20 ov)',
+                yetToBat: 'Raghu Sharma <span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>',
+                fow: '0/1 (R. Sharma, 0.4 ov) • 18/2 (N. Dhir, 2.3 ov) • 24/3 (R. Rickelton, 3.2 ov) • 38/4 (T. Varma, 5.1 ov) • 101/5 (W. Jacks, 11.3 ov) • 149/6 (H. Pandya, 15.4 ov) • 152/7 (C. Bosch, 16.3 ov) • 158/8 (S. Yadav, 17.3 ov) • 167/9 (D. Chahar, 18.3 ov)',
+                batters: [
+                    { name: 'Rohit Sharma', role: '(IP)', icon: 'in', runs: 0, balls: 4, fours: 0, sixes: 0, sr: '0.00', status: 'c Dhruv Jurel b Jofra Archer', img: 'Players/Rohit Sharma.webp' },
+                    { name: 'Ryan Rickelton', role: '(Wk)', runs: 12, balls: 7, fours: 1, sixes: 1, sr: '171.43', status: 'c Vaibhav Sooryavanshi b Nandre Burger', img: 'Players/Ryan Rickelton.webp' },
+                    { name: 'Naman Dhir', runs: 6, balls: 5, fours: 1, sixes: 0, sr: '120.00', status: 'b Jofra Archer', img: 'Players/Naman dhir.webp' },
+                    { name: 'Suryakumar Yadav', runs: 60, balls: 42, fours: 3, sixes: 4, sr: '142.86', status: 'c & b Nandre Burger', img: 'Players/Suryakumar Yadav.webp' },
+                    { name: 'Tilak Varma', runs: 3, balls: 7, fours: 0, sixes: 0, sr: '42.86', status: 'b Brijesh Sharma', img: 'Players/Tilak Varma.webp' },
+                    { name: 'Will Jacks', runs: 33, balls: 18, fours: 3, sixes: 2, sr: '183.33', status: 'c Dhruv Jurel b Yash Punja', img: 'Players/Will Jacks.webp' },
+                    { name: 'Hardik Pandya', role: '(C)', runs: 34, balls: 15, fours: 3, sixes: 2, sr: '226.67', status: 'c Nandre Burger b Jofra Archer', img: 'Players/Hardik pandya.webp' },
+                    { name: 'Corbin Bosch', runs: 2, balls: 4, fours: 0, sixes: 0, sr: '50.00', status: 'c Donovan Ferreira b Yash Punja', img: 'Players/Corbin Bosch.webp' },
+                    { name: 'Shardul Thakur', runs: 10, balls: 11, fours: 1, sixes: 0, sr: '90.91', status: 'not out', img: 'Players/Shardul Thakur.webp' },
+                    { name: 'Deepak Chahar', runs: 8, balls: 5, fours: 0, sixes: 1, sr: '160.00', status: 'lbw b Brijesh Sharma', img: 'Players/Deepak Chahar.webp' },
+                    { name: 'Allah Ghazanfar', runs: 2, balls: 3, fours: 0, sixes: 0, sr: '66.67', status: 'not out', img: 'Players/Am Ghazanfar.webp' }
+                ],
+                bowlers: [
+                    { name: 'Jofra Archer', overs: '4.0', m: '0', runs: '17', wickets: '3', econ: '4.25', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/181.png' },
+                    { name: 'Nandre Burger', overs: '4.0', m: '0', runs: '43', wickets: '2', econ: '10.75', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/2806.png' },
+                    { name: 'Brijesh Sharma', overs: '4.0', m: '0', runs: '26', wickets: '2', econ: '6.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4551.png' },
+                    { name: 'Ravindra Jadeja', role: '(IP)', icon: 'in', overs: '2.0', m: '0', runs: '24', wickets: '0', econ: '12.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/9.png' },
+                    { name: 'Yash Punja', overs: '4.0', m: '0', runs: '44', wickets: '2', econ: '11.00', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/4553.png' },
+                    { name: 'Dasun Shanaka', overs: '2.0', m: '0', runs: '21', wickets: '0', econ: '10.50', img: 'https://documents.iplt20.com/ipl/IPLHeadshot2026/375.png' }
+                ]
+            }
+        ]
+    }
+}
+            ];
+
+            function renderMatchCards(type) {
+                const filtered = matches.filter(m => m.resultType === type);
+                
+                if (!filtered.length) {
+                    return '<div style="text-align:center;color:#888;padding:2rem;">No matches found.</div>';
+                }
+                
+                return filtered.map((m) => {
+                    // Extract team codes to match with your teamLogos object
+                    const t1Code = m.header.teams[0].name;
+                    const t2Code = m.header.teams[1].name;
+                    
+                    // Fetch logos (fallback to the default avatar if a logo URL is missing)
+                    const t1Logo = teamLogos[t1Code] || fallbackAvatar;
+                    const t2Logo = teamLogos[t2Code] || fallbackAvatar;
+
+                    // Make "Loss" text red and "Win" text blue for better visual hierarchy
+                    const resultColorClass = type === 'win' ? '' : ' loss';
+
+                    return `
+                    <div class="ipl-match-card" data-match-idx="${matches.indexOf(m)}">
+                        <div class="mc-header">
+                            <span>${m.header.t20}</span>
+                            <span>${m.header.title}</span>
+                        </div>
+                        
+                        <div class="mc-body">
+                            <div class="mc-team">
+                                <img src="${t1Logo}" class="mc-logo" alt="${t1Code}" onerror="this.src='${fallbackAvatar}';">
+                                <div class="mc-team-info">
+                                    <span class="mc-team-name">${t1Code}</span>
+                                    <span class="mc-team-score">${m.header.teams[0].score}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mc-vs">VS</div>
+                            
+                            <div class="mc-team right">
+                                <img src="${t2Logo}" class="mc-logo" alt="${t2Code}" onerror="this.src='${fallbackAvatar}';">
+                                <div class="mc-team-info right">
+                                    <span class="mc-team-name">${t2Code}</span>
+                                    <span class="mc-team-score">${m.header.teams[1].score}</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mc-footer${resultColorClass}">${m.header.result}</div>
+                    </div>`;
+                }).join('');
+            }
+
+            // Render Summary
+            function renderSummary(match) {
+                const listRows = (players) => (players || []).map(p => `
+                    <div class="sm-player-row">
+                        <div class="sm-player-left-cell">
+                            <img src="${p.img}" class="sm-avatar-img" onerror="this.src='${fallbackAvatar}';">
+                            <span class="sm-pname">${p.name}</span>
+                        </div>
+                        <span class="sm-pstat">${p.displayStats}</span>
+                    </div>`).join('');
+
+                let inningsHTML = '';
+                match.summaryData.inningsBlocks.forEach(block => {
+                    const logoMarkup = block.logo ? `<img src="${block.logo}" class="sm-team-logo" onerror="this.style.display='none';">` : '';
+                    inningsHTML += `
+                        <div class="sm-innings-card">
+                            <div class="sm-innings-header">
+                                ${logoMarkup}
+                                <span class="sm-team-name-hdr">${teamNames[block.team] || block.team}</span>
+                                <span class="sm-team-score-hdr">${block.score}</span>
+                            </div>
+                            <div class="sm-grid-performers">
+                                <div class="sm-column-performers">${listRows(block.batters)}</div>
+                                <div class="sm-column-performers">${listRows(block.bowlers)}</div>
+                            </div>
+                        </div>`;
+                });
+
+                return `
+                    <div class="summary-view">
+                        <div class="pom-section">
+                            <div class="pom-info-block">
+                                <span class="pom-title-lbl">Player of the Match</span>
+                                <span class="pom-name-lbl">${match.summaryData.playerOfMatch.name} (${match.summaryData.playerOfMatch.team}) • ${match.summaryData.playerOfMatch.stats}</span>
+                            </div>
+                            <img src="${match.summaryData.playerOfMatch.img}" onerror="this.src='${fallbackAvatar}';">
+                        </div>
+                        
+                        ${inningsHTML}
+                        
+                        <div class="sm-meta-footer">
+                            <div class="sm-meta-item"><b>Toss:</b> <span>${match.toss.winner} won the toss and decided to ${match.toss.decision}</span></div>
+                            <div class="sm-meta-item"><b>Venue:</b> <span>${match.venue}</span></div>
+                        </div>
+                        <button class='ipl-back-btn btn-back'>Back to Matches</button>
+                    </div>`;
+            }
+
+            // Render Classic Google Scoreboard
+            function renderScoreboard(match, teamIdx = 0) {
+                const inningsData = match.scoreboardData.innings[teamIdx];
+                const team1Code = match.scoreboardData.innings[0].team;
+                const team2Code = match.scoreboardData.innings[1].team;
+                
+                const team1Full = teamNames[team1Code] || team1Code;
+                const team2Full = teamNames[team2Code] || team2Code;
+
+                const team1Logo = teamLogos[team1Code] ? `<img src="${teamLogos[team1Code]}" class="sc-tab-logo" onerror="this.style.display='none';">` : '';
+                const team2Logo = teamLogos[team2Code] ? `<img src="${teamLogos[team2Code]}" class="sc-tab-logo" onerror="this.style.display='none';">` : '';
+
+                const arrowIconOut = `<span style="color:#d93025;margin-left:4px;font-size:12px;">→</span>`;
+                const arrowIconIn = `<span style="color:#188038;margin-left:4px;font-size:12px;">←</span>`;
+
+                let html = `
+                    <div class="sc-container">
+                        <div class="sc-tabs">
+                            <div class="sc-tab ${teamIdx === 0 ? 'active' : ''}" id="sc-tab-0">${team1Logo} ${team1Full}</div>
+                            <div class="sc-tab ${teamIdx === 1 ? 'active' : ''}" id="sc-tab-1">${team2Logo} ${team2Full}</div>
+                        </div>
+                        
+                        <div class="sc-table">
+                            <div class="sc-row sc-head">
+                                <div>Batting</div><div class="sc-stat">R</div><div class="sc-stat">B</div><div class="sc-stat">4s</div><div class="sc-stat">6s</div><div class="sc-stat">S/R</div>
+                            </div>`;
+
+                inningsData.batters.forEach(b => {
+                    const statusIcon = b.status !== 'not out' ? `<span class="sc-icon-out">⌄</span>` : '';
+                    const roleTag = b.role ? `<span class="sc-player-role">${b.role}</span>` : '';
+                    const subIcon = b.icon === 'out' ? arrowIconOut : (b.icon === 'in' ? arrowIconIn : '');
+                    html += `
+                        <div class="sc-row">
+                            <div class="sc-player-cell">
+                                <img src="${b.img}" class="sc-player-img" onerror="this.onerror=null; this.src='${fallbackAvatar}';">
+                                <div>
+                                    <div class="sc-player-name">${b.name} ${roleTag} ${subIcon}</div>
+                                    <div class="sc-player-status">${statusIcon} ${b.status}</div>
+                                </div>
+                            </div>
+                            <div class="sc-stat sc-stat-main">${b.runs}</div>
+                            <div class="sc-stat">${b.balls}</div>
+                            <div class="sc-stat">${b.fours}</div>
+                            <div class="sc-stat">${b.sixes}</div>
+                            <div class="sc-stat">${b.sr}</div>
+                        </div>`;
+                });
+
+                html += `</div>
+                        <div class="sc-info-row"><div class="sc-info-label">Extras</div><div>${inningsData.extras}</div></div>
+                        <div class="sc-info-row"><div class="sc-info-label">Total runs</div><div>${inningsData.total}</div></div>
+                        
+                        <div class="sc-footer-section">
+                            <div class="sc-footer-title">Yet to bat</div>
+                            <div class="sc-footer-text">${inningsData.yetToBat}</div>
+                        </div>
+                        <div class="sc-footer-section">
+                            <div class="sc-footer-title">Fall of wickets</div>
+                            <div class="sc-footer-text">${inningsData.fow}</div>
+                        </div>
+
+                        <div class="sc-table">
+                            <div class="sc-row sc-head">
+                                <div>Bowling</div><div class="sc-stat">O</div><div class="sc-stat">M</div><div class="sc-stat">R</div><div class="sc-stat sc-stat-main">W</div><div class="sc-stat">Econ</div>
+                            </div>`;
+
+                inningsData.bowlers.forEach(b => {
+                    const roleTag = b.role ? `<span class="sc-player-role">${b.role}</span>` : '';
+                    const subIcon = b.icon === 'out' ? arrowIconOut : (b.icon === 'in' ? arrowIconIn : '');
+                    html += `
+                        <div class="sc-row">
+                            <div class="sc-player-cell">
+                                <img src="${b.img}" class="sc-player-img" onerror="this.onerror=null; this.src='${fallbackAvatar}';">
+                                <div><div class="sc-player-name" style="color:#202124;">${b.name} ${roleTag} ${subIcon}</div></div>
+                            </div>
+                            <div class="sc-stat">${b.overs}</div>
+                            <div class="sc-stat">${b.m}</div>
+                            <div class="sc-stat">${b.runs}</div>
+                            <div class="sc-stat sc-stat-main" style="color:#202124;">${b.wickets}</div>
+                            <div class="sc-stat">${b.econ}</div>
+                        </div>`;
+                });
+
+                html += `</div>
+                        <div class="sc-key-box">
+                            <div><b>Key</b></div>
+                            <div><span style="color:#188038;">←</span> Substituted in</div>
+                            <div><span style="color:#d93025;">→</span> Substituted out</div>
+                            <div>IP Impact player</div>
+                            <div>C Captain</div>
+                            <div>Wk Wicket-keeper</div>
+                        </div>
+                        <div class="sc-match-meta">
+                            <div><b>Toss:</b> ${match.toss.winner} won the toss and decided to ${match.toss.decision}</div>
+                            <div><b>Venue:</b> ${match.venue}</div>
+                        </div>
+                        <button class='ipl-back-btn btn-back'>Back to Matches</button>
+                    </div>`;
+                return html;
+            }
+
+            const modal = document.getElementById('resultModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            function showModal(tabType = 'win') {
+                let state = { tab: tabType, matchIdx: null, innerTab: 'summary', teamTab: 0 };
+                
+                function render() {
+                    modalBody.innerHTML = '';
+                    if (state.matchIdx === null) {
+                        modalBody.innerHTML = `
+                            <div style="display:flex;justify-content:center;margin:1.2em 0 1.5em 0;gap:2em;">
+                                <button class="ipl-tab${state.tab==='win'?' active':''}" id="tabWins">Wins</button>
+                                <button class="ipl-tab${state.tab==='loss'?' active':''}" id="tabLosses">Losses</button>
+                            </div>` + renderMatchCards(state.tab);
+                        
+                        document.getElementById('tabWins').onclick = () => { state.tab = 'win'; render(); };
+                        document.getElementById('tabLosses').onclick = () => { state.tab = 'loss'; render(); };
+                        document.querySelectorAll('.ipl-match-card').forEach(c => c.onclick = () => { state.matchIdx = parseInt(c.dataset.matchIdx); state.innerTab = 'summary'; state.teamTab = 0; render(); });
+                    } else {
+                        const match = matches[state.matchIdx];
+                        const t1Code = match.header.teams[0].name;
+                        const t2Code = match.header.teams[1].name;
+                        
+                        const logo1 = teamLogos[t1Code] ? `<img src="${teamLogos[t1Code]}" class="hd-team-logo" onerror="this.style.display='none';">` : '';
+                        const logo2 = teamLogos[t2Code] ? `<img src="${teamLogos[t2Code]}" class="hd-team-logo" onerror="this.style.display='none';">` : '';
+
+                        modalBody.innerHTML = `
+                            <div class="scoreboard-header">
+                                <div style="font-size:1.1em; color:#ffe082;">${match.header.t20} &nbsp; <span style="color:#fff;">${match.header.title}</span></div>
+                                
+                                <div class="score-display-wrapper">
+                                    <div class="score-display-team-box">
+                                        ${logo1}
+                                        <div class="hd-team-name">${t1Code}</div>
+                                    </div>
+                                    <div class="hd-team-score">${match.header.teams[0].score}</div>
+                                    <span class="hd-vs-divider">vs</span>
+                                    <div class="score-display-team-box">
+                                        ${logo2}
+                                        <div class="hd-team-name">${t2Code}</div>
+                                    </div>
+                                    <div class="hd-team-score">${match.header.teams[1].score}</div>
+                                </div>
+                                
+                                <div class="match-result">${match.header.result}</div>
+                            </div>
+                            <div class="match-detail-nav">
+                                <div class="match-detail-tab ${state.innerTab==='summary'?'active':''}" id="navSummary">Summary</div>
+                                <div class="match-detail-tab ${state.innerTab==='scoreboard'?'active':''}" id="navScoreboard">Scoreboard</div>
+                            </div>
+                            ${state.innerTab === 'summary' ? renderSummary(match) : renderScoreboard(match, state.teamTab)}
+                        `;
+
+                        document.getElementById('navSummary').onclick = () => { state.innerTab = 'summary'; render(); };
+                        document.getElementById('navScoreboard').onclick = () => { state.innerTab = 'scoreboard'; render(); };
+                        document.querySelectorAll('.btn-back').forEach(b => b.onclick = () => { state.matchIdx = null; render(); });
+
+                        if (state.innerTab === 'scoreboard') {
+                            const btn0 = document.getElementById('sc-tab-0');
+                            const btn1 = document.getElementById('sc-tab-1');
+                            if (btn0) btn0.onclick = () => { state.teamTab = 0; render(); };
+                            if (btn1) btn1.onclick = () => { state.teamTab = 1; render(); };
+                        }
+                    }
+                    modal.style.display = 'block';
+                }
+                render();
+            }
+
+            document.getElementById('showWins').onclick = () => showModal('win');
+            document.getElementById('showLosses').onclick = () => showModal('loss');
+            document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+        });
+
+        // Player Data Array
+        const playerData = [
+            { id: 1, name: "Rohit Sharma", role: "Batter", photo: "Players/Rohit Sharma.webp", 
+              stats: { "Matches": "9", 
+                       "Runs": "283", 
+                       "Highest Score": "84", 
+                       "Average": "35.38", 
+                       "Strike Rate": "157.22" } },
+
+            { id: 2, name: "Suryakumar Yadav", role: "Batter", photo: "Players/Suryakumar Yadav.webp", 
+              stats: { "Matches": "13", 
+                       "Runs": "270", 
+                       "Highest Score": "60", 
+                       "Average": "20.77", 
+                       "Strike Rate": "147.54" } },
+
+            { id: 3, name: "Tilak Varma", role: "Batter", photo: "Players/Tilak Varma.webp", 
+              stats: { "Matches": "14", 
+                       "Runs": "359", 
+                       "Highest Score": "101*",
+                       "Average": "29.92", 
+                       "Strike Rate": "145.93" } },
+
+            { id: 4, name: "Ryan Rickelton", role: "Batter", photo: "Players/Ryan Rickelton.webp", 
+              stats: { "Matches": "12", 
+                       "Runs": "448", 
+                       "Highest Score": "123*", 
+                       "Average": "40.73", 
+                       "Strike Rate": "186.67" } },
+
+            { id: 5, name: "Robin Minz", role: "Batter", photo: "Players/Robin Minz.webp", 
+              stats: { "Matches": "2", 
+                       "Runs": "6", 
+                       "Highest Score": "5", 
+                       "Average": "6.00", 
+                       "Strike Rate": "150.00" } },  
+
+            { id: 6, name: "Quinton De Kock", role: "Batter", photo: "Players/Quinton De Kock.webp", 
+              stats: { "Matches": "3", 
+                       "Runs": "132", 
+                       "Highest Score": "112*", 
+                       "Average": "66.00", 
+                       "Strike Rate": "162.96" } },
+
+            { id: 7, name: "Sherfane Rutherford", role: "All-Rounder", photo: "Players/Sherfane Rutherford.webp", 
+              stats: { "Matches": "8", 
+                       "Runs": "123", 
+                       "Highest Score": "71*", 
+                       "Average": "24.60", 
+                       "Strike Rate": "164.00" } },
+
+            { id: 8, name: "Hardik Pandya", role: "All-Rounder", photo: "Players/Hardik pandya.webp", 
+              stats: { "Matches": "10", 
+                       "Runs": "206", 
+                       "Highest Score": "40", 
+                       "Average": "22.89", 
+                       "Strike Rate": "138.26", 
+                       "Wickets": "4", 
+                       "Overs": "22.4", 
+                       "Best Bowling": "1/18", 
+                       "Economy": "11.43" } },
+
+            { id: 9, name: "Atharva Ankolekar", role: "Bowler", photo: "Players/Atharva Ankolekar.webp", 
+              stats: { "Matches": "0", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Note": "Has not played any game in IPL 2026" } },
+
+            { id: 10, name: "Corbin Bosch", role: "All-Rounder", photo: "Players/Corbin Bosch.webp", 
+              stats: { "Matches": "6", 
+                       "Runs": "50", 
+                       "Highest Score": "32*", 
+                       "Average": "50.00", 
+                       "Strike Rate": "161.29", 
+                       "Wickets": "12", 
+                       "Overs": "20.1", 
+                       "Best Bowling": "4/26", 
+                       "Economy": "9.67" } },
+
+            { id: 11, name: "Krish Bhagat", role: "All-Rounder", photo: "Players/Krish Bhagat.webp", 
+              stats: { "Matches": "3", 
+                       "Runs": "10", 
+                       "Highest Score": "7", 
+                       "Average": "10.00", 
+                       "Strike Rate": "47.62", 
+                       "Wickets": "0", 
+                       "Overs": "6.0", 
+                       "Best Bowling": "0/10", 
+                       "Economy": "10.50" } },
+
+            { id: 12, name: "Mayank Rawat", role: "Batter", photo: "Players/Mayank Rawat.webp", 
+              stats: { "Matches": "1", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Note": "Played 1 match in 2026, did not bat" } },
+
+            { id: 13, name: "Mitchell Santner", role: "All-Rounder", photo: "Players/Mitchell Santner.webp", 
+              stats: { "Matches": "4", 
+                       "Runs": "26", 
+                       "Highest Score": "18*", 
+                       "Average": "-", 
+                       "Strike Rate": "136.84" } },
+
+            { id: 14, name: "Naman Dhir", role: "All-Rounder", photo: "Players/Naman dhir.webp", 
+              stats: { "Matches": "14", 
+                       "Runs": "318", 
+                       "Highest Score": "57", 
+                       "Average": "26.50", 
+                       "Strike Rate": "147.22" } },
+
+            { id: 15, name: "Raj Angad Bawa", role: "All-Rounder", photo: "Players/Raj Angad Bawa.webp", 
+              stats: { "Matches": "3", 
+                       "Runs": "16", 
+                       "Highest Score": "16", 
+                       "Average": "16.00", 
+                       "Strike Rate": "114.29", 
+                       "Wickets": "2", 
+                       "Overs": "3.0", 
+                       "Best Bowling": "1/11", 
+                       "Economy": "12.50" } },
+
+            { id: 16, name: "Shardul Thakur", role: "All-Rounder", photo: "Players/Shardul Thakur.webp", 
+              stats: { "Matches": "9", 
+                       "Runs": "24", 
+                       "Highest Score": "10*", 
+                       "Average": "12.00", 
+                       "Strike Rate": "80.00", 
+                       "Wickets": "12", 
+                       "Overs": "22.0", 
+                       "Best Bowling": "4/39", 
+                       "Economy": "12.27" } },
+
+            { id: 17, name: "Will Jacks", role: "All-Rounder", photo: "Players/Will Jacks.webp", 
+              stats: { "Matches": "7", 
+                       "Runs": "139", 
+                       "Highest Score": "46", 
+                       "Average": "27.80", 
+                       "Strike Rate": "182.89", 
+                       "Wickets": "2", 
+                       "Overs": "8.5", 
+                       "Best Bowling": "1/12", 
+                       "Economy": "10.64" } },
+
+            { id: 18, name: "Jasprit Bumrah", role: "Bowler", photo: "Players/Jasprit Bumrah.webp", 
+              stats: { "Matches": "13", 
+                       "Runs": "7", 
+                       "Highest Score": "5*", 
+                       "Average": "7.00", 
+                       "Strike Rate": "100.00", 
+                       "Wickets": "4", 
+                       "Overs": "49.0", 
+                       "Best Bowling": "1/15", 
+                       "Economy": "8.37" } },
+
+            { id: 19, name: "Trent Boult", role: "Bowler", photo: "Players/Trent Boult.webp", 
+              stats: { "Matches": "5", 
+                       "Runs": "8", 
+                       "Highest Score": "7*", 
+                       "Average": "94.00", 
+                       "Strike Rate": "48.50", 
+                       "Wickets": "2", 
+                       "Overs": "16.1", 
+                       "Best Bowling": "1/41", 
+                       "Economy": "11.63" } },
+
+            { id: 20, name: "Deepak Chahar", role: "Bowler", photo: "Players/Deepak Chahar.webp", 
+              stats: { "Matches": "8", 
+                       "Runs": "25", 
+                       "Highest Score": "10", 
+                       "Average": "12.50", 
+                       "Strike Rate": "131.58", 
+                       "Wickets": "8", 
+                       "Overs": "25.3", 
+                       "Best Bowling": "2/33", 
+                       "Economy": "10.39" } },
+
+            { id: 21, name: "Allah Ghazanfar", role: "Bowler", photo: "Players/Am Ghazanfar.webp", 
+              stats: { "Matches": "11", 
+                       "Runs": "2", 
+                       "Highest Score": "2*", 
+                       "Average": "-", 
+                       "Strike Rate": "66.67", 
+                       "Wickets": "15", 
+                       "Overs": "38.5", 
+                       "Best Bowling": "2/17", 
+                       "Economy": "10.02" } },
+
+            { id: 22, name: "Ashwani Kumar", role: "Bowler", photo: "Players/Ashwani Kumar.webp", 
+              stats: { "Matches": "3", 
+                       "Runs": "1", 
+                       "Highest Score": "1*", 
+                       "Average": "-", 
+                       "Strike Rate": "16.67", 
+                       "Wickets": "6", 
+                       "Overs": "10.0", 
+                       "Best Bowling": "4/24", 
+                       "Economy": "10.20" } },
+
+            { id: 23, name: "Danish Malewar", role: "Batter", photo: "Players/Danish Malewar.webp", 
+              stats: { "Matches": "2",  
+                       "Runs": "2", 
+                       "Highest Score": "2", 
+                       "Average": "1.00", 
+                       "Strike Rate": "40.00" } },
+
+            { id: 24, name: "Keshav Maharaj", role: "Bowler", photo: "Players/Keshav Maharaj.webp", 
+              stats: { "Matches": "0", 
+                       "Runs": "-", 
+                       "Highest Score": "-",
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Note": "Has not played any game in IPL 2026" } },
+
+            { id: 25, name: "Mayanak Markande", role: "Bowler", photo: "Players/Mayanak Markande.webp", 
+              stats: { "Matches": "3", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Wickets": "0", 
+                       "Overs": "5.0", 
+                       "Best Bowling": "0/16", 
+                       "Economy": "15.20" } },
+
+            { id: 26, name: "Mohammad Izhar", role: "Bowler", photo: "Players/Mohammad Izhar.webp", 
+              stats: { "Matches": "0", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Note": "Has not played any game in IPL 2026" } },
+            
+            { id: 27, name: "Ruchit Ahir", role: "Batter", photo: "Players/Ruchit Ahir.webp", 
+              stats: { "Matches": "0", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Note": "Ruchit Ahir comes in as a replacement for Raj Angad Bawa, who was injured and ruled out of IPL 2026 mid-way" } },
+
+            { id: 28, name: "Mahipal Lomror", role: "All-Rounder", photo: "Players/Mahipal Lomror.webp", 
+              stats: { "Matches": "0", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Note": "Mahipal Lomror comes in as a replacement for Quinton de Kock, who was injured and ruled out of IPL 2026 mid-way" } },
+                        
+            { id: 29, name: "Raghu Sharma", role: "Bowler", photo: "Players/Raghu Sharma.webp", 
+              stats: { "Matches": "5", 
+                       "Runs": "-", 
+                       "Highest Score": "-", 
+                       "Average": "-", 
+                       "Strike Rate": "-", 
+                       "Wickets": "1", 
+                       "Overs": "15.0", 
+                       "Best Bowling":"1/36", 
+                       "Economy":"8.67" } }
+        ];
+
+        window.addEventListener('error', e => {
+            if (e.target.tagName && e.target.tagName.toLowerCase() === 'img') {
+                e.target.onerror = null; e.target.src = fallbackAvatar;
+            }
+        }, true);
+    </script>
+</body>
+</html>
